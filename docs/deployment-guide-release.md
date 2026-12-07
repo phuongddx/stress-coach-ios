@@ -114,7 +114,7 @@ Features:
 Privacy-First:
 • All health data stored locally on your device
 • Optional iCloud sync is end-to-end encrypted
-• No third-party analytics or tracking
+• Anonymous usage stats only (TelemetryDeck), never health data; no tracking
 • Open data access (export anytime)
 • AI chat health context anonymized (no raw data transmitted)
 ```

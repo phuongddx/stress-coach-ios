@@ -221,6 +221,7 @@ struct BreathingSummaryView: View {
     // MARK: - Share
 
     private func shareResult() {
+        Analytics.shared.track(.shareTapped(where: .breathing))
         var text = """
         Breathing Session Complete 🧘
 

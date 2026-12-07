@@ -80,7 +80,7 @@ The honest version. StressWatch is a proven, 5M-user product. We don't out-polis
 | **Cloud sync** | **Yes** — E2E-encrypted CloudKit | No (on-device only) |
 | **Home Screen widgets** | **Yes** — Small/Medium/Large + Lock Screen | No |
 | **Data export** | **Yes** — CSV/JSON | No |
-| **Privacy / analytics** | **Zero** third-party analytics; HealthKit read-only | Firebase analytics |
+| **Privacy / analytics** | Anonymous product analytics only (TelemetryDeck, no Health data); HealthKit read-only | Firebase analytics |
 | **AI coach** | On-device Apple Intelligence + cloud (privacy-routed) | Cloud "AI Health Coach" |
 | **Users** | Pre-launch | 5M+ |
 | **App Store rating** | — | 4.7★ (20K reviews) |
@@ -124,7 +124,7 @@ This is our signature. When asked "how stressed am I?", most apps answer with a 
 
 ## Privacy statement (boilerplate, for any data question)
 
-> StressMonitor stores everything locally in on-device encrypted storage and syncs via end-to-end-encrypted iCloud (CloudKit) — we can't read your health data, and neither can anyone else. We read HealthKit (HRV + heart rate + sleep + activity) but never write to it. There are no third-party analytics, no advertising identifiers, and no tracking. The AI coach routes only anonymized chat context; your health data stays on-device.
+> StressMonitor stores everything locally in on-device encrypted storage and syncs via end-to-end-encrypted iCloud (CloudKit) — we can't read your health data, and neither can anyone else. We read HealthKit (HRV + heart rate + sleep + activity) but never write to it. Usage analytics are anonymous (TelemetryDeck) and never include health data; there are no advertising identifiers and no tracking. The AI coach routes only anonymized chat context; your health data stays on-device.
 
 ---
 

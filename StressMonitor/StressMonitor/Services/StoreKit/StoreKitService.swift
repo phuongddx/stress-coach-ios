@@ -32,6 +32,7 @@ final class StoreKitService: StoreKitServiceProtocol {
     private let redeemer: PurchaseRedeemer
     private let subscriptionVerifier: PurchaseRedeemer
     private let plusAccess: PlusAccess
+    private let analytics: Analytics
     private var productsByID: [String: Product] = [:]
     private var transactionUpdatesTask: Task<Void, Never>?
     private static let logger = Logger(subsystem: "com.stressmonitor.app", category: "StoreKitService")
@@ -45,8 +46,10 @@ final class StoreKitService: StoreKitServiceProtocol {
         redeemer: PurchaseRedeemer? = nil,
         subscriptionVerifier: PurchaseRedeemer? = nil,
         plusAccess: PlusAccess? = nil,
-        availability: PurchaseAvailability = .current
+        availability: PurchaseAvailability = .current,
+        analytics: Analytics? = nil
     ) {
+        self.analytics = analytics ?? .shared
         self.premiumState = premiumState ?? .shared
         self.plusAccess = plusAccess ?? .shared
         self.catalog = catalog ?? .live
@@ -331,7 +334,11 @@ final class StoreKitService: StoreKitServiceProtocol {
             }
         }
 
+        let wasActive = premiumState.isPremiumUser
         premiumState.isPremiumUser = hasActive
+        if wasActive != hasActive {
+            analytics.track(.subscriptionStateChanged(state: hasActive ? .active : .inactive))
+        }
     }
 
     func isEligibleForIntroOffer(for period: SubscriptionPeriod) async -> Bool {

@@ -1,0 +1,8 @@
+// TelemetryDeck App ID for product analytics (read into Info.plist as
+// TelemetryDeckAppID). Empty means analytics is off: the app uses a no-op
+// client and sends nothing. The App ID is not a secret; it can be set here
+// once Store Ops / Phuong provide it, or locally in Analytics.local.xcconfig
+// (gitignored).
+TELEMETRYDECK_APP_ID =
+
+#include? "Analytics.local.xcconfig"

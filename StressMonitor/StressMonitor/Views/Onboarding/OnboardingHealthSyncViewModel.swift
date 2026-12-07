@@ -16,9 +16,11 @@ final class OnboardingHealthSyncViewModel {
     var authorizationError: String?
 
     private let healthKitService: HealthKitServiceProtocol
+    private let analytics: Analytics
 
-    init(healthKitService: HealthKitServiceProtocol) {
+    init(healthKitService: HealthKitServiceProtocol, analytics: Analytics? = nil) {
         self.healthKitService = healthKitService
+        self.analytics = analytics ?? .shared
     }
 
     convenience init() {
@@ -36,9 +38,11 @@ final class OnboardingHealthSyncViewModel {
             try await healthKitService.requestAuthorization()
             healthKitAuthorized = true
             authorizationError = nil
+            analytics.track(.healthKitPromptCompleted(ok: true))
         } catch {
             healthKitAuthorized = false
             authorizationError = error.localizedDescription
+            analytics.track(.healthKitPromptCompleted(ok: false))
         }
     }
 

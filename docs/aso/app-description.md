@@ -60,7 +60,7 @@ YOUR PRIVACY IS THE POINT
 StressMonitor is privacy-first, and we mean it:
 • Everything runs on your device. Your health data never leaves it.
 • Optional iCloud sync is end-to-end encrypted — even Apple can't read it.
-• No third-party analytics. No advertising. No tracking. No accounts.
+• Anonymous usage stats only (TelemetryDeck), never your health data. No advertising. No tracking. No accounts.
 • Export or erase your data anytime. It's yours.
 
 The only thing that ever leaves your device is fully anonymized chat context for the optional AI assistant — never your health readings.

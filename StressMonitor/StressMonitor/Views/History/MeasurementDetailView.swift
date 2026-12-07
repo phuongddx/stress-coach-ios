@@ -48,7 +48,10 @@ struct MeasurementDetailView: View {
                     .foregroundStyle(Color.V2.ink)
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(action: { viewModel?.shareMeasurement() }) {
+                Button(action: {
+                    Analytics.shared.track(.shareTapped(where: .historyDetail))
+                    viewModel?.shareMeasurement()
+                }) {
                     Image(systemName: AppIconSystem.System.export_.sfSymbol)
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Color.V2.accent)

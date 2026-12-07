@@ -41,9 +41,9 @@ The project declares SPM dependencies in `StressMonitor/StressMonitor.xcodeproj`
 
 The actively-used dependencies are Kingfisher (image loading), Chat (chat UI), and the media-related packages. The reactive and networking packages are candidates for removal as the LLM layer now uses `URLSession` directly through `SupabaseLLMService`.
 
-## No analytics or tracking
+## Analytics, no tracking
 
-No third-party analytics, crash reporting, or advertising SDKs are present. The privacy manifest at `StressMonitor/StressMonitor/PrivacyInfo.xcprivacy` declares `NSPrivacyTracking: false` and an empty tracking domains list.
+The only analytics SDK is TelemetryDeck (SwiftSDK 2.14.2, via the SPM proxy as `TelemetryDeck_proxied`). It sends anonymous app events defined in `Services/Analytics/AnalyticsEvent.swift`, never Health data, plus default metadata such as app version and build, OS version, device model, locale, a session ID and a salted, hashed install identifier (https://docs.telemetrydeck.com/ingest/default-parameters/). No crash reporting or advertising SDKs are present. The privacy manifest at `StressMonitor/StressMonitor/PrivacyInfo.xcprivacy` declares `NSPrivacyTracking: false` and an empty tracking domains list.
 
 ## Build-time only
 

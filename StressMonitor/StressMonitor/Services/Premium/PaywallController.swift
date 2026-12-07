@@ -65,7 +65,15 @@ final class PaywallController {
     /// The active presentation, or `nil` when dismissed. Settable so the root
     /// `.fullScreenCover(item:)` binding can write `nil` on dismiss; use
     /// `present(reason:)` to show (it enforces the premium guard).
-    var presentation: PaywallPresentation?
+    var presentation: PaywallPresentation? {
+        didSet {
+            guard let old = oldValue, old.id != presentation?.id else { return }
+            analytics.track(.paywallDismissed(
+                reason: AnalyticsPaywallReason(old.reason),
+                purchased: premiumState.isPremiumUser
+            ))
+        }
+    }
 
     /// Premium status consulted by the no-op guard. Injectable for tests.
     private let premiumState: PremiumState
@@ -74,9 +82,16 @@ final class PaywallController {
     /// enabled-path guard semantics while the shipping build stays postponed.
     private let availability: PurchaseAvailability
 
-    init(premiumState: PremiumState = .shared, availability: PurchaseAvailability = .current) {
+    private let analytics: Analytics
+
+    init(
+        premiumState: PremiumState = .shared,
+        availability: PurchaseAvailability = .current,
+        analytics: Analytics? = nil
+    ) {
         self.premiumState = premiumState
         self.availability = availability
+        self.analytics = analytics ?? .shared
     }
 
     /// Present the paywall full-screen for `reason`.
@@ -96,6 +111,7 @@ final class PaywallController {
             guard !premiumState.isPremiumUser else { return }
         }
         presentation = PaywallPresentation(reason: reason)
+        analytics.track(.paywallViewed(reason: AnalyticsPaywallReason(reason)))
     }
 
     /// Dismiss the paywall.

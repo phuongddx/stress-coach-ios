@@ -17,6 +17,11 @@
 		D1858B03657E705B3A69F771 /* StoreKitProductCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A41EC256A3DD566A20DAB84B /* StoreKitProductCatalogTests.swift */; };
 		F00A8B56A1D511A3811527F4 /* PaywallPriceMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3723FD158807B6D94EFFCD3A /* PaywallPriceMathTests.swift */; };
 		C4163467438CF5A3F76C8E0F /* OnboardingPaywallGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0A2EE959AFEDD9DBD9D4FC /* OnboardingPaywallGateTests.swift */; };
+		0980BB0732A823DEFA363E36 /* HealthDataLeakGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EFFB3DD2FB7709197E6EB81 /* HealthDataLeakGuardTests.swift */; };
+		481FC83EAC92132D245B420D /* HealthFlowTelemetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3895D76F8C928EA5EEF8D776 /* HealthFlowTelemetryTests.swift */; };
+		DCE35D930EA99236946F4462 /* AnalyticsCallSiteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569534DB15473D36045153A9 /* AnalyticsCallSiteTests.swift */; };
+		0D0837B613A963B65065AAFC /* AnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0859EAB8C89595BF2ADD11C2 /* AnalyticsTests.swift */; };
+		922B6D0A560ED6CA847ADBDA /* AnalyticsTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 394983DB1DC83C73735D0565 /* AnalyticsTestSupport.swift */; };
 		984D231B23BF916C92598D80 /* CharactersAvailabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1947435CB4CD25049FD2DFD8 /* CharactersAvailabilityTests.swift */; };
 		A56BA027DDB343B4A7923B96 /* TrendsRangeLockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0064BAA5F8393828292E35B4 /* TrendsRangeLockTests.swift */; };
 		39296546D564B0DF426C6887 /* PlusLockedModifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D16DC399939A030995A4C1B /* PlusLockedModifierTests.swift */; };
@@ -138,6 +143,11 @@
 		A41EC256A3DD566A20DAB84B /* StoreKitProductCatalogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StoreKitProductCatalogTests.swift; path = StressMonitorTests/StoreKitProductCatalogTests.swift; sourceTree = "<group>"; };
 		3723FD158807B6D94EFFCD3A /* PaywallPriceMathTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PaywallPriceMathTests.swift; path = StressMonitorTests/PaywallPriceMathTests.swift; sourceTree = "<group>"; };
 		2B0A2EE959AFEDD9DBD9D4FC /* OnboardingPaywallGateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OnboardingPaywallGateTests.swift; path = StressMonitorTests/OnboardingPaywallGateTests.swift; sourceTree = "<group>"; };
+		9EFFB3DD2FB7709197E6EB81 /* HealthDataLeakGuardTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HealthDataLeakGuardTests.swift; path = StressMonitorTests/HealthDataLeakGuardTests.swift; sourceTree = "<group>"; };
+		3895D76F8C928EA5EEF8D776 /* HealthFlowTelemetryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HealthFlowTelemetryTests.swift; path = StressMonitorTests/HealthFlowTelemetryTests.swift; sourceTree = "<group>"; };
+		569534DB15473D36045153A9 /* AnalyticsCallSiteTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnalyticsCallSiteTests.swift; path = StressMonitorTests/AnalyticsCallSiteTests.swift; sourceTree = "<group>"; };
+		0859EAB8C89595BF2ADD11C2 /* AnalyticsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnalyticsTests.swift; path = StressMonitorTests/AnalyticsTests.swift; sourceTree = "<group>"; };
+		394983DB1DC83C73735D0565 /* AnalyticsTestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnalyticsTestSupport.swift; path = StressMonitorTests/AnalyticsTestSupport.swift; sourceTree = "<group>"; };
 		1947435CB4CD25049FD2DFD8 /* CharactersAvailabilityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CharactersAvailabilityTests.swift; path = StressMonitorTests/CharactersAvailabilityTests.swift; sourceTree = "<group>"; };
 		0064BAA5F8393828292E35B4 /* TrendsRangeLockTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TrendsRangeLockTests.swift; path = StressMonitorTests/TrendsRangeLockTests.swift; sourceTree = "<group>"; };
 		6D16DC399939A030995A4C1B /* PlusLockedModifierTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PlusLockedModifierTests.swift; path = StressMonitorTests/PlusLockedModifierTests.swift; sourceTree = "<group>"; };
@@ -200,6 +210,7 @@
 		F2E2EC252F1CC605000C2B53 /* StressMonitorWatch Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "StressMonitorWatch Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2E2EC2F2F1CC605000C2B53 /* StressMonitorWatch Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "StressMonitorWatch Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF19921F5E82175704921949 /* StressContextPayloadTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StressContextPayloadTests.swift; path = StressMonitorTests/StressContextPayloadTests.swift; sourceTree = "<group>"; };
+		8013FC3FA6396E7E33CDC4C0 /* Analytics.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Analytics.xcconfig; path = Config/Analytics.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -344,6 +355,7 @@
 				F211BBDD2FD9112000A6E25D /* StressMonitorWidget */,
 				F211BBD82FD9111F00A6E25D /* Frameworks */,
 				F2E2EBEA2F1CC553000C2B53 /* Products */,
+				8013FC3FA6396E7E33CDC4C0 /* Analytics.xcconfig */,
 				0A2D695731CC6780A428E4AC /* BioAgeCalculatorTests.swift */,
 				00D7CBDFC67338FE88016310 /* CharacterAssetResolverTests.swift */,
 				21C3984665BFD5D2C50B51BC /* CharacterCollectionViewModelTests.swift */,
@@ -352,6 +364,11 @@
 				A41EC256A3DD566A20DAB84B /* StoreKitProductCatalogTests.swift */,
 				3723FD158807B6D94EFFCD3A /* PaywallPriceMathTests.swift */,
 				2B0A2EE959AFEDD9DBD9D4FC /* OnboardingPaywallGateTests.swift */,
+				9EFFB3DD2FB7709197E6EB81 /* HealthDataLeakGuardTests.swift */,
+				3895D76F8C928EA5EEF8D776 /* HealthFlowTelemetryTests.swift */,
+				569534DB15473D36045153A9 /* AnalyticsCallSiteTests.swift */,
+				0859EAB8C89595BF2ADD11C2 /* AnalyticsTests.swift */,
+				394983DB1DC83C73735D0565 /* AnalyticsTestSupport.swift */,
 				1947435CB4CD25049FD2DFD8 /* CharactersAvailabilityTests.swift */,
 				0064BAA5F8393828292E35B4 /* TrendsRangeLockTests.swift */,
 				6D16DC399939A030995A4C1B /* PlusLockedModifierTests.swift */,
@@ -486,6 +503,7 @@
 				C24A1D1C962200A0ADB75737 /* FirebaseAuth_proxied */,
 				F125E68A1518EF9B500DADDA /* FirebaseCore_proxied */,
 				7B5DBEA14CEB67077FD66BBE /* GoogleSignIn_proxied */,
+				24309909BA8B9417DF26907B /* TelemetryDeck_proxied */,
 			);
 			productName = StressMonitor;
 			productReference = F2E2EBE92F1CC553000C2B53 /* StressMonitor.app */;
@@ -602,6 +620,11 @@
 				D1858B03657E705B3A69F771 /* StoreKitProductCatalogTests.swift in Sources */,
 				F00A8B56A1D511A3811527F4 /* PaywallPriceMathTests.swift in Sources */,
 				C4163467438CF5A3F76C8E0F /* OnboardingPaywallGateTests.swift in Sources */,
+				0980BB0732A823DEFA363E36 /* HealthDataLeakGuardTests.swift in Sources */,
+				481FC83EAC92132D245B420D /* HealthFlowTelemetryTests.swift in Sources */,
+				DCE35D930EA99236946F4462 /* AnalyticsCallSiteTests.swift in Sources */,
+				0D0837B613A963B65065AAFC /* AnalyticsTests.swift in Sources */,
+				922B6D0A560ED6CA847ADBDA /* AnalyticsTestSupport.swift in Sources */,
 				984D231B23BF916C92598D80 /* CharactersAvailabilityTests.swift in Sources */,
 				A56BA027DDB343B4A7923B96 /* TrendsRangeLockTests.swift in Sources */,
 				39296546D564B0DF426C6887 /* PlusLockedModifierTests.swift in Sources */,
@@ -935,6 +958,7 @@
 			name = Release;
 		};
 		F2E2EC0D2F1CC556000C2B53 /* Debug */ = {
+			baseConfigurationReference = 8013FC3FA6396E7E33CDC4C0 /* Analytics.xcconfig */;
 	buildSettings = {
 		"ASSETCATALOG_COMPILER_APPICON_NAME" = AppIcon;
 		"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = AccentColor;
@@ -983,6 +1007,7 @@
 	name = Debug;
 };
 		F2E2EC0E2F1CC556000C2B53 /* Release */ = {
+			baseConfigurationReference = 8013FC3FA6396E7E33CDC4C0 /* Analytics.xcconfig */;
 	buildSettings = {
 		"ASSETCATALOG_COMPILER_APPICON_NAME" = AppIcon;
 		"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = AccentColor;
@@ -1178,6 +1203,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C3ECFE78514FF7DFB2DBDB1E /* XCLocalSwiftPackageReference "proxy" */;
 			productName = FirebaseCore_proxied;
+		};
+		24309909BA8B9417DF26907B /* TelemetryDeck_proxied */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C3ECFE78514FF7DFB2DBDB1E /* XCLocalSwiftPackageReference "proxy" */;
+			productName = TelemetryDeck_proxied;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

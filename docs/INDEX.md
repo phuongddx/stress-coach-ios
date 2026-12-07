@@ -179,7 +179,7 @@ App Store editorial preparation, ASO keyword strategy, and submission-ready copy
 **Privacy-First Design:**
 - Local SwiftData storage (encrypted at rest)
 - CloudKit E2E encryption (optional)
-- Zero third-party analytics services
+- Anonymous product analytics only (TelemetryDeck), never Health data
 - Read-only HealthKit access
 - User data ownership (full export/delete)
 

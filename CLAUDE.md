@@ -513,7 +513,7 @@ Follow `documentation/references/README.md` for phased implementation:
 - All health data stored locally via SwiftData (encrypted at rest)
 - CloudKit sync is end-to-end encrypted
 - HealthKit is read-only access (no writes)
-- No third-party analytics or tracking (privacy manifest declares `NSPrivacyTracking` false; the DeviceID/ProductInteraction collected-data entries exist solely because of the Google/Firebase auth SDKs)
+- Product analytics: TelemetryDeck (SwiftSDK 2.14.2) sends anonymous product-interaction signals (`Services/Analytics/`; event list in `AnalyticsEvent`). Parameters are enums, bools or counts only and never carry Health data (HRV, heart rate, sleep, steps, stress score, bio-age); `HealthDataLeakGuardTests` enforces it. The SDK adds default metadata such as app version and build, OS version, device model, locale, a session ID and a salted, hashed install identifier (https://docs.telemetrydeck.com/ingest/default-parameters/). Empty `TELEMETRYDECK_APP_ID` (`Config/Analytics.xcconfig`) means a no-op client. Never change `TelemetryDeckAnalyticsClient.salt`. No tracking: the privacy manifest declares `NSPrivacyTracking` false; DeviceID/ProductInteraction are declared for App Functionality (Firebase auth) and Analytics (TelemetryDeck), not linked.
 - AI Coaching Chat sends derived stress-context (stress score/category, confidence, trend, and per-factor HRV/heart-rate/sleep/activity/recovery scores — never raw HealthKit readings) to the `chat` endpoint on `https://stress-api.dropitx.site` (via `StressAPIClient`) under a Bearer-authenticated Firebase session (anonymous sign-in or Google Sign-In)
 
 ---

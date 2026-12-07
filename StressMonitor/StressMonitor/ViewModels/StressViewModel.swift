@@ -8,6 +8,7 @@ import os
 @Observable
 @MainActor
 final class StressViewModel {
+    @ObservationIgnored var analytics: Analytics = .shared
 
     var currentStress: StressResult?
     var historicalData: [StressMeasurement] = []
@@ -164,6 +165,7 @@ final class StressViewModel {
 
             let result = try await algorithm.calculateMultiFactorStress(context: context)
             currentStress = result
+            analytics.track(.firstMeasurementShown)
             respiratoryRate = rrValue
             lastWorkoutMinutes = activityData?.lastWorkoutDurationMinutes.map { Int($0) }
             lastWorkoutEndDate = activityData?.lastWorkoutEndTime
@@ -349,6 +351,7 @@ final class StressViewModel {
 
         try await repository.save(measurement)
         currentStress = result
+        analytics.track(.firstMeasurementShown)
         lastRefresh = Date()
     }
 

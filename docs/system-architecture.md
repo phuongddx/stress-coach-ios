@@ -339,8 +339,7 @@ let viewModel = StressViewModel(healthKit: MockHealthKitManager())
 
 ### Privacy
 - SupabaseLLMService sends derived stress-context (score, category, confidence, trend, per-factor HRV/heart-rate/sleep/activity/recovery scores — never raw HealthKit readings) to Supabase Edge Functions, under a Bearer-JWT-authenticated session
-- No telemetry or analytics
-- No third-party analytics services
+- Anonymous product analytics via TelemetryDeck (app events only, never Health data); the SDK adds default metadata such as app version and build, OS version, device model, locale, a session ID and a salted, hashed install identifier (https://docs.telemetrydeck.com/ingest/default-parameters/)
 - Raw HealthKit readings never leave device+iCloud; the AI Coaching Chat context above is the one exception that is transmitted
 - SSE streaming ensures real-time AI responses without persistent data storage
 
