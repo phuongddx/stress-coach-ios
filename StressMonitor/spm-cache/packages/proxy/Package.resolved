@@ -1,5 +1,5 @@
 {
-  "originHash" : "0087d84a6c1ffae0ee71c5c976f93bc1b326c646f704c991d82a482e0c1ed145",
+  "originHash" : "2b75163a51f6114b0410a73cc3b6ea40ae3ff82146735c91c45e257e9890bf33",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -150,6 +150,15 @@
       "state" : {
         "revision" : "55d7a1cc5666b85c13464aea1c4b4a90feccb4c8",
         "version" : "1.38.1"
+      }
+    },
+    {
+      "identity" : "swiftsdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/TelemetryDeck/SwiftSDK.git",
+      "state" : {
+        "revision" : "58f436299d3f6710bcedc18aff26480aaf1879fc",
+        "version" : "2.14.2"
       }
     }
   ],

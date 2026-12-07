@@ -29,9 +29,12 @@ final class PremiumViewModel {
     /// for the annual product regardless of which card is selected.
     var annualTrialEligible = false
 
-    init(storeKit: StoreKitServiceProtocol, premiumState: PremiumState) {
+    private let analytics: Analytics
+
+    init(storeKit: StoreKitServiceProtocol, premiumState: PremiumState, analytics: Analytics? = nil) {
         self.storeKit = storeKit
         self.premiumState = premiumState
+        self.analytics = analytics ?? .shared
     }
 
     var selectedPlanDetails: SubscriptionPlan? {
@@ -116,21 +119,33 @@ final class PremiumViewModel {
                 presentAlert(title: "Purchase Error", message: "Plan not available. Please try again.")
                 return
             }
+            let trial = showsTrialOffer
+            analytics.track(.purchaseStarted(plan: analyticsPlan))
             try await storeKit.purchase(plan)
             // Derive success from premium state, not from purchase call alone
             showSuccess = premiumState.isPremiumUser
+            if showSuccess {
+                analytics.track(.purchaseCompleted(plan: analyticsPlan, trial: trial))
+            }
         } catch StoreKitError.purchaseCancelled {
             // User cancelled — silent
+            analytics.track(.purchaseCancelled(plan: analyticsPlan))
         } catch StoreKitError.purchasePending {
+            analytics.track(.purchasePending(plan: analyticsPlan))
             presentAlert(title: "Waiting for Approval", message: StoreKitError.purchasePending.errorDescription)
         } catch {
+            analytics.track(.purchaseFailed(plan: analyticsPlan))
             presentAlert(title: "Purchase Error", message: error.localizedDescription)
         }
     }
 
+    private var analyticsPlan: AnalyticsPlan { AnalyticsPlan(selectedPlan) }
+
     func restorePurchases() async {
         isLoading = true
         defer { isLoading = false }
+        analytics.track(.restoreTapped)
+        defer { analytics.track(.restoreResult(restored: premiumState.isPremiumUser)) }
 
         do {
             try await storeKit.restorePurchases()

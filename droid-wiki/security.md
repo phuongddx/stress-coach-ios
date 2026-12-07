@@ -1,6 +1,6 @@
 # Security
 
-StressMonitor handles sensitive health data. The design is local-first, read-only for HealthKit, and uses CloudKit's end-to-end encryption for sync. No third-party analytics or tracking is present.
+StressMonitor handles sensitive health data. The design is local-first, read-only for HealthKit, and uses CloudKit's end-to-end encryption for sync. Product analytics are anonymous (TelemetryDeck, app events only, never Health data); no tracking is present.
 
 ## Health data boundaries
 
@@ -36,7 +36,7 @@ Users can delete their data through Settings > Data Management. Three scopes are
 
 ## What the app does not do
 
-- No third-party analytics SDKs.
+- No Health data in analytics: TelemetryDeck signals carry only enums and bools (`HealthDataLeakGuardTests`).
 - No advertising identifiers (IDFA).
 - No tracking of any kind (per the privacy manifest).
 - No background location tracking.

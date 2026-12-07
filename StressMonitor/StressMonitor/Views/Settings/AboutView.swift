@@ -91,7 +91,7 @@ struct AboutView: View {
             ActionGroupCard {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Built with Apple HealthKit, SwiftData, and CloudKit.")
-                    Text("No third-party analytics or ad SDKs.")
+                    Text("Anonymous usage stats via TelemetryDeck, never your health data. No ad SDKs.")
                 }
                 .font(.subheadline)
                 .foregroundStyle(Color.V2.ink2)

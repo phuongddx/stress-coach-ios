@@ -1,0 +1,10 @@
+// TelemetryDeck App ID for product analytics (read into Info.plist as
+// TelemetryDeckAppID). Empty means analytics is off: the app uses a no-op
+// client and sends nothing. The App ID is not a secret (it ships inside the
+// app binary), so it lives in this committed file and every machine that
+// archives (Xcode Cloud, CI, local) reads the same value. A gitignored
+// Analytics.local.xcconfig can still override it for local experiments.
+// Debug builds send in TelemetryDeck test mode (see TelemetryDeckAnalyticsClient).
+TELEMETRYDECK_APP_ID = 374E17AB-2B33-427A-B186-A0F43810459B
+
+#include? "Analytics.local.xcconfig"

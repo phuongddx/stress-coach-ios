@@ -8,14 +8,16 @@ let package = Package(
     ],
     dependencies: [
         .package(path: ".proxies/GoogleSignIn-iOS_proxy"),
-        .package(path: ".proxies/Firebase_proxy")
+        .package(path: ".proxies/Firebase_proxy"),
+        .package(path: ".proxies/TelemetryDeck_proxy")
     ],
     targets: [
         .target(name: "spm_cache_root", dependencies: [
             .product(name: "GoogleSignIn_proxied", package: "GoogleSignIn-iOS_proxy"),
                     .product(name: "GoogleSignInSwift_proxied", package: "GoogleSignIn-iOS_proxy"),
                 .product(name: "FirebaseAuth_proxied", package: "Firebase_proxy"),
-                .product(name: "FirebaseCore_proxied", package: "Firebase_proxy")
+                .product(name: "FirebaseCore_proxied", package: "Firebase_proxy"),
+                .product(name: "TelemetryDeck_proxied", package: "TelemetryDeck_proxy")
         ], path: "src/root")
     ]
 )

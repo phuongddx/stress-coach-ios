@@ -104,6 +104,7 @@ struct OnboardingContainerView: View {
     }
 
     private func finishOnboarding() {
+        Analytics.shared.track(.onboardingCompleted)
         withAnimation(.easeInOut(duration: 0.5)) {
             hasCompletedOnboarding = true
         }

@@ -78,7 +78,7 @@ Two adjacent communities serve as **distribution amplifiers** rather than primar
 | 2 | **5 characters with evolution.** Ripple💧, Blossom🌿, Ember🔥, Zephyr🌬️, Lumi🌙 — each evolves Tamagotchi-style (Droplet → Ripple → Tidal) as you build healthy streaks. | All niches: turns stress *awareness* into a gentle, non-judgmental companionship loop. Recovery is rewarded, not punished. |
 | 3 | **5-factor algorithm.** HRV + Heart Rate + Sleep + Activity + Recovery, weighted to a personal 30-day baseline with confidence scoring. | ME/CFS + burnout: recovery and sleep finally show up in the picture. Not just "your HRV dropped." |
 | 4 | **Breathing exercises + biofeedback.** 4-4-4-4 box breathing with real-time feedback, plus Mini Walk with a circular timer. | All niches: an *intervention* lives next to the awareness. Most apps stop at the reading. |
-| 5 | **Privacy-first.** Local SwiftData storage, E2E-encrypted CloudKit sync, HealthKit read-only, zero third-party analytics. | These communities are deeply private about health data. "Your data never leaves your devices" is a feature, not a footnote. |
+| 5 | **Privacy-first.** Local SwiftData storage, E2E-encrypted CloudKit sync, HealthKit read-only, anonymous product analytics only (TelemetryDeck), never Health data. | These communities are deeply private about health data. "Your data never leaves your devices" is a feature, not a footnote. |
 
 ### Anti-positioning (what we do NOT claim)
 

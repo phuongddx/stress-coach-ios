@@ -64,6 +64,7 @@ struct OnboardingWelcomeView: View {
         .padding(.horizontal, V2Metrics.margin)
         .background(Color.V2.bg.ignoresSafeArea())
         .onAppear {
+            Analytics.shared.track(.onboardingStarted)
             if motionAllowed {
                 withAnimation(.easeOut(duration: 0.6)) { appearAnimation = true }
             } else {

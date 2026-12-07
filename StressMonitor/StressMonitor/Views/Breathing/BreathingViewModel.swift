@@ -51,8 +51,11 @@ class BreathingSessionViewModel {
         case exhale
     }
 
-    init(healthKit: HealthKitServiceProtocol) {
+    @ObservationIgnored private let analytics: Analytics
+
+    init(healthKit: HealthKitServiceProtocol, analytics: Analytics? = nil) {
         self.healthKit = healthKit
+        self.analytics = analytics ?? .shared
     }
 
     convenience init() {
@@ -158,6 +161,7 @@ class BreathingSessionViewModel {
 
         guard completed else { return }
         completedResult = result
+        analytics.track(.calmSessionCompleted)
         NotificationCenter.default.post(name: .breathingSessionComplete, object: result)
     }
 

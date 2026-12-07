@@ -231,4 +231,4 @@ Services throw typed errors. ViewModels catch errors in `do/catch` blocks within
 - CloudKit sync is end-to-end encrypted and optional.
 - HealthKit access is read-only.
 - The only data transmitted off-device is the derived stress context payload (score, category, confidence, trend, per-factor scores) sent to Supabase Edge Functions for AI coaching — never raw HealthKit readings.
-- No third-party analytics or tracking.
+- Anonymous product analytics via TelemetryDeck: app events only (onboarding, paywall, purchase, calm session, share), never Health data. The SDK adds default metadata such as app version and build, OS version, device model, locale, a session ID and a salted, hashed install identifier (https://docs.telemetrydeck.com/ingest/default-parameters/). No tracking, no advertising identifiers.

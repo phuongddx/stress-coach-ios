@@ -185,6 +185,10 @@ StressMonitor/spm-cache/packages/proxy/.proxies/Firebase_proxy/*
 StressMonitor/spm-cache/packages/proxy/.proxies/GoogleSignIn-iOS_proxy/*
 !StressMonitor/spm-cache/packages/proxy/.proxies/GoogleSignIn-iOS_proxy/Package.swift
 !StressMonitor/spm-cache/packages/proxy/.proxies/GoogleSignIn-iOS_proxy/Sources/
+!StressMonitor/spm-cache/packages/proxy/.proxies/TelemetryDeck_proxy/
+StressMonitor/spm-cache/packages/proxy/.proxies/TelemetryDeck_proxy/*
+!StressMonitor/spm-cache/packages/proxy/.proxies/TelemetryDeck_proxy/Package.swift
+!StressMonitor/spm-cache/packages/proxy/.proxies/TelemetryDeck_proxy/Sources/
 StressMonitor/build_output.log
 StressMonitor/test_output.log
 .claude/
@@ -200,3 +204,4 @@ StressMonitor/StressMonitor/GoogleService-Info.plist
 *.p8
 *.mobileprovision
 *.p12
+StressMonitor/Config/Analytics.local.xcconfig
