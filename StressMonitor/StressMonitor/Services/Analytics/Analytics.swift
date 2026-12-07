@@ -22,7 +22,20 @@ final class TelemetryDeckAnalyticsClient: AnalyticsClient {
 
     init(appID: String) {
         let config = TelemetryDeck.Config(appID: appID, salt: Self.salt)
+        config.testMode = Self.isTestMode
         TelemetryDeck.initialize(config: config)
+    }
+
+    /// Debug builds always send in TelemetryDeck test mode, so development
+    /// signals never mix with live data. Set here in the app target rather than
+    /// relying on the SDK's own `#if DEBUG`, which depends on how the package
+    /// was compiled.
+    static var isTestMode: Bool {
+        #if DEBUG
+        return true
+        #else
+        return false
+        #endif
     }
 
     var isLive: Bool { true }

@@ -51,5 +51,7 @@ Device ID even when hashed; the SDK's own privacy manifest declares
 1. Phuong approves the wording here and in the privacy policy
    (stress-coach-ai `legal/privacy.md`).
 2. Store Ops updates App Privacy in App Store Connect to match the table.
-3. Set `TELEMETRYDECK_APP_ID` in `StressMonitor/Config/Analytics.xcconfig`;
-   until then the app uses a no-op client and sends nothing.
+3. `TELEMETRYDECK_APP_ID` is set in `StressMonitor/Config/Analytics.xcconfig`
+   (`374E17AB-2B33-427A-B186-A0F43810459B`, 2026-12-07), so a build from this
+   commit sends analytics; Debug builds send in TelemetryDeck test mode. Steps 1
+   and 2 must be done before such a build reaches App Review.

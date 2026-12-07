@@ -121,6 +121,21 @@ struct AnalyticsConfigurationTests {
         #expect(AnalyticsConfiguration.makeClient(info: [key: "ABC"], isRunningTests: true).isLive == false)
     }
 
+    @Test("the host app ships the committed TelemetryDeck App ID")
+    func committedAppIDReachesInfoPlist() {
+        #expect(AnalyticsConfiguration.appID(from: Bundle.main.infoDictionary)
+            == "374E17AB-2B33-427A-B186-A0F43810459B")
+    }
+
+    @Test("Debug builds send in TelemetryDeck test mode")
+    func debugUsesTestMode() {
+        #if DEBUG
+        #expect(TelemetryDeckAnalyticsClient.isTestMode)
+        #else
+        #expect(!TelemetryDeckAnalyticsClient.isTestMode)
+        #endif
+    }
+
     @Test("salt is a fixed 64-character hex string")
     func saltShape() {
         let salt = TelemetryDeckAnalyticsClient.salt
