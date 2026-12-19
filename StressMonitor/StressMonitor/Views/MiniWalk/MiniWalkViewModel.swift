@@ -87,10 +87,12 @@ final class MiniWalkViewModel {
     private var timer: Timer?
     private let pedometer = CMPedometer()
     private var walkStartDate: Date?
+    private let analytics: Analytics
 
-    init(durationSeconds: Int = MiniWalkViewModel.defaultDurationSeconds) {
+    init(durationSeconds: Int = MiniWalkViewModel.defaultDurationSeconds, analytics: Analytics? = nil) {
         self.durationSeconds = durationSeconds
         self.remainingSeconds = durationSeconds
+        self.analytics = analytics ?? .shared
     }
 
     // MARK: - Actions
@@ -114,6 +116,7 @@ final class MiniWalkViewModel {
         caloriesBurned = 0
         heartRateBPM = 0
         hasBPM = false
+        analytics.miniWalkStarted()
 
         startTimer()
         startPedometer()
@@ -153,6 +156,7 @@ final class MiniWalkViewModel {
     /// Called when the walk completes — shows the completion screen.
     func complete() {
         showComplete = true
+        analytics.miniWalkCompleted()
         HapticManager.shared.success()
     }
 
@@ -161,24 +165,26 @@ final class MiniWalkViewModel {
     private func startTimer() {
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
-                guard let self else { return }
-                self.remainingSeconds -= 1
-
-                if self.remainingSeconds <= 0 {
-                    self.remainingSeconds = 0
-                    self.isRunning = false
-                    self.isFinished = true
-                    self.timer?.invalidate()
-                    self.timer = nil
-                    self.pedometer.stopUpdates()
-                    self.complete()
-                }
-
-                // Update calories estimate based on elapsed time + steps.
-                // Rough: ~0.04 kcal per step.
-                self.caloriesBurned = Double(self.stepCount) * 0.04
+                self?.tick()
             }
         }
+    }
+
+    func tick() {
+        remainingSeconds -= 1
+
+        if remainingSeconds <= 0 {
+            remainingSeconds = 0
+            isRunning = false
+            isFinished = true
+            timer?.invalidate()
+            timer = nil
+            pedometer.stopUpdates()
+            complete()
+        }
+
+        // Rough: ~0.04 kcal per step.
+        caloriesBurned = Double(stepCount) * 0.04
     }
 
     // MARK: - Pedometer (live steps)
