@@ -166,7 +166,10 @@ struct ActionView: View {
     /// otherwise no-op. In two columns the chat is already beside the list.
     private func presentChat() {
         guard isChatAvailable else { return }
-        Analytics.shared.track(.chatOpened(source: .action, chat: .ripple))
+        // In two columns the tap opens nothing: the chat pane is already on screen.
+        if layoutMode == .singleColumn {
+            Analytics.shared.track(.chatOpened(source: .action, chat: .ripple))
+        }
         continuity.isChatRequested = true
     }
 
