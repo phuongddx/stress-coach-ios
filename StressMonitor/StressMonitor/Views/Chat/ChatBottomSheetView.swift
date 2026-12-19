@@ -109,7 +109,10 @@ struct ChatBottomSheetView: View {
         // The environment is not reachable in `init`, so this happens on
         // first appear, before any message can be sent.
         .onAppear {
-            Analytics.shared.track(.screenViewed(.chat))
+            // The pane on a wide layout is always on screen and is part of the Action screen.
+            if presentation == .sheet {
+                Analytics.shared.track(.screenViewed(.chat))
+            }
             viewModel.presentPaywall = { paywall.present(reason: $0) }
             viewModel.setCreditsConvergenceSink { [weak creditService] remaining in
                 creditService?.apply(creditsRemaining: remaining)
