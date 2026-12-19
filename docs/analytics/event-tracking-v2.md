@@ -148,7 +148,7 @@ Parameter `screen`, one of these 26 fixed values. Fires when the screen appears.
 Notes:
 
 - Use `.onAppear` in each view.
-- Home at launch: SwiftUI shows Home for a moment before `MainTabView` restores the saved tab. That first appearance sends nothing. `AppRouter` holds a flag that `MainTabView` sets right after the restore. `DashboardView` sends only when the flag is set, and `MainTabView` sends `screen_viewed(home)` itself when the restored tab is Home. No delays or timing tricks.
+- Home at launch: `AppRouter` has a flag, `hasRestoredNavigation`, that `MainTabView` sets right after it restores the saved tab. `DashboardView` sends `screen_viewed(home)` only when that flag is set and Home is the selected tab (`router.isHomeVisit()`). So an appearance of Home before the restore is done, or while another tab is restored, sends nothing. Every later real appearance (a tab switch, a return from a pushed screen) sends once. No delays or timing tricks.
 - `chat` sends when the Ripple chat is shown as a sheet, and when the Health Coach page appears. The Ripple pane that is always on screen on a wide layout sends nothing: it is part of the Action screen.
 - The Characters feature is hidden in 1.2.0 (`CharactersAvailability`). `characters` and `character_detail` cannot fire until it is shown.
 - The paywall is a `fullScreenCover` on `MainTabView` (`Views/MainTabView.swift:148-150`). Its `.onAppear` fires each time it is presented.
