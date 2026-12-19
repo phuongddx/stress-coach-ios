@@ -58,7 +58,9 @@ struct DashboardView: View {
             }
         }
         .onAppear {
-            Analytics.shared.track(.screenViewed(.home))
+            if router.isHomeVisit() {
+                Analytics.shared.track(.screenViewed(.home))
+            }
         }
         .onDisappear {
             viewModel.stopAutoRefresh()

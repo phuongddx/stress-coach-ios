@@ -17,6 +17,9 @@ final class AppRouter {
     /// Currently active tab.
     var selectedTab: TabItem = .home
 
+    /// False until `MainTabView` restored the saved tab for this launch.
+    private(set) var hasRestoredNavigation = false
+
     /// Per-tab navigation paths. Bound to each tab's `NavigationStack(path:)`.
     var homePath = NavigationPath()
     var actionPath = NavigationPath()
@@ -26,6 +29,18 @@ final class AppRouter {
     /// Switch the visible tab.
     func switchTab(_ tab: TabItem) {
         selectedTab = tab
+    }
+
+    /// `MainTabView` calls this once the saved tab is restored.
+    func markNavigationRestored() {
+        hasRestoredNavigation = true
+    }
+
+    /// Whether what is on screen now is a real visit of Home, so an appearance
+    /// sends `screen_viewed(home)`: only after the saved tab was restored, and
+    /// only while Home is the selected tab.
+    func isHomeVisit() -> Bool {
+        hasRestoredNavigation && selectedTab == .home
     }
 
     /// Push `route` onto the path of `tab`, switching to that tab first.

@@ -81,6 +81,7 @@
 		F211BBED2FD9112200A6E25D /* StressMonitorWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F211BBD72FD9111F00A6E25D /* StressMonitorWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F2E2EC392F1CC605000C2B53 /* StressMonitorWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F2E2EC192F1CC602000C2B53 /* StressMonitorWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+		81C62943C551A80AE4A204DC /* HomeScreenViewedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F2B4074BE25A8CDFB23BBC4 /* HomeScreenViewedTests.swift */; };
 		82EEA2E193CCFEA47A4BE56B /* EventTrackingCallSiteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30079647D32C15E1D1528C7A /* EventTrackingCallSiteTests.swift */; };
 		D33723AFD694CB0F35CDCEDA /* AppOpenRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D589DE8C53B9AF4C42D53B0B /* AppOpenRuleTests.swift */; };
 
@@ -214,6 +215,7 @@
 		FF19921F5E82175704921949 /* StressContextPayloadTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StressContextPayloadTests.swift; path = StressMonitorTests/StressContextPayloadTests.swift; sourceTree = "<group>"; };
 		8013FC3FA6396E7E33CDC4C0 /* Analytics.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Analytics.xcconfig; path = Config/Analytics.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+		4F2B4074BE25A8CDFB23BBC4 /* HomeScreenViewedTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HomeScreenViewedTests.swift; path = StressMonitorTests/HomeScreenViewedTests.swift; sourceTree = "<group>"; };
 		30079647D32C15E1D1528C7A /* EventTrackingCallSiteTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EventTrackingCallSiteTests.swift; path = StressMonitorTests/EventTrackingCallSiteTests.swift; sourceTree = "<group>"; };
 		D589DE8C53B9AF4C42D53B0B /* AppOpenRuleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppOpenRuleTests.swift; path = StressMonitorTests/AppOpenRuleTests.swift; sourceTree = "<group>"; };
 
@@ -369,6 +371,7 @@
 				3723FD158807B6D94EFFCD3A /* PaywallPriceMathTests.swift */,
 				2B0A2EE959AFEDD9DBD9D4FC /* OnboardingPaywallGateTests.swift */,
 				9EFFB3DD2FB7709197E6EB81 /* HealthDataLeakGuardTests.swift */,
+				4F2B4074BE25A8CDFB23BBC4 /* HomeScreenViewedTests.swift */,
 				30079647D32C15E1D1528C7A /* EventTrackingCallSiteTests.swift */,
 				D589DE8C53B9AF4C42D53B0B /* AppOpenRuleTests.swift */,
 				3895D76F8C928EA5EEF8D776 /* HealthFlowTelemetryTests.swift */,
@@ -627,6 +630,7 @@
 				F00A8B56A1D511A3811527F4 /* PaywallPriceMathTests.swift in Sources */,
 				C4163467438CF5A3F76C8E0F /* OnboardingPaywallGateTests.swift in Sources */,
 				0980BB0732A823DEFA363E36 /* HealthDataLeakGuardTests.swift in Sources */,
+				81C62943C551A80AE4A204DC /* HomeScreenViewedTests.swift in Sources */,
 				82EEA2E193CCFEA47A4BE56B /* EventTrackingCallSiteTests.swift in Sources */,
 				D33723AFD694CB0F35CDCEDA /* AppOpenRuleTests.swift in Sources */,
 				481FC83EAC92132D245B420D /* HealthFlowTelemetryTests.swift in Sources */,

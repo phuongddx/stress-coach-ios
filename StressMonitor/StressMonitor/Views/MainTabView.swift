@@ -112,6 +112,7 @@ struct MainTabView: View {
                 stressViewModel = makeStressViewModel(repository: StressRepository(modelContext: modelContext))
             }
             restoreNavigationIfNeeded()
+            router.markNavigationRestored()
             trackSelectedTab()
             presentOnboardingPaywallIfNeeded()
             // The dashboard loads the shared reading when Home appears; a launch
