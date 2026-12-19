@@ -29,6 +29,20 @@ enum AnalyticsEvent: Equatable {
     case subscriptionStateChanged(state: AnalyticsSubscriptionState)
     case calmSessionCompleted
     case shareTapped(where: AnalyticsShareSource)
+    case appOpened
+    case chatOpened(source: AnalyticsChatSource, chat: AnalyticsChat)
+    case chatInputSent(chat: AnalyticsChat)
+    case miniWalkStarted
+    case miniWalkCompleted
+    case accountDeleteRequested
+    case tabViewed(name: AnalyticsTab)
+    case breathingStarted
+    case moodCheckinSubmitted
+    case measurementOpened
+    case paywallPlanSelected(plan: AnalyticsPlan)
+    case deleteDataRequested
+    case screenViewed(AnalyticsScreen)
+    case buttonTapped(AnalyticsButton)
 
     var name: String {
         switch self {
@@ -48,13 +62,29 @@ enum AnalyticsEvent: Equatable {
         case .subscriptionStateChanged: return "subscription_state_changed"
         case .calmSessionCompleted: return "calm_session_completed"
         case .shareTapped: return "share_tapped"
+        case .appOpened: return "app_opened"
+        case .chatOpened: return "chat_opened"
+        case .chatInputSent: return "chat_input_sent"
+        case .miniWalkStarted: return "mini_walk_started"
+        case .miniWalkCompleted: return "mini_walk_completed"
+        case .accountDeleteRequested: return "account_delete_requested"
+        case .tabViewed: return "tab_viewed"
+        case .breathingStarted: return "breathing_started"
+        case .moodCheckinSubmitted: return "mood_checkin_submitted"
+        case .measurementOpened: return "measurement_opened"
+        case .paywallPlanSelected: return "paywall_plan_selected"
+        case .deleteDataRequested: return "delete_data_requested"
+        case .screenViewed: return "screen_viewed"
+        case .buttonTapped: return "button_tapped"
         }
     }
 
     var parameters: [String: String] {
         switch self {
         case .onboardingStarted, .onboardingCompleted, .firstMeasurementShown,
-             .restoreTapped, .calmSessionCompleted:
+             .restoreTapped, .calmSessionCompleted,
+             .appOpened, .miniWalkStarted, .miniWalkCompleted, .accountDeleteRequested,
+             .breathingStarted, .moodCheckinSubmitted, .measurementOpened, .deleteDataRequested:
             return [:]
         case .healthKitPromptCompleted(let ok):
             return ["ok": String(ok)]
@@ -63,7 +93,7 @@ enum AnalyticsEvent: Equatable {
         case .paywallDismissed(let reason, let purchased):
             return ["reason": reason.rawValue, "purchased": String(purchased)]
         case .purchaseStarted(let plan), .purchaseCancelled(let plan),
-             .purchasePending(let plan), .purchaseFailed(let plan):
+             .purchasePending(let plan), .purchaseFailed(let plan), .paywallPlanSelected(let plan):
             return ["plan": plan.rawValue]
         case .purchaseCompleted(let plan, let trial):
             return ["plan": plan.rawValue, "trial": String(trial)]
@@ -73,6 +103,16 @@ enum AnalyticsEvent: Equatable {
             return ["state": state.rawValue]
         case .shareTapped(let source):
             return ["where": source.rawValue]
+        case .chatOpened(let source, let chat):
+            return ["source": source.rawValue, "chat": chat.rawValue]
+        case .chatInputSent(let chat):
+            return ["chat": chat.rawValue]
+        case .tabViewed(let name):
+            return ["name": name.rawValue]
+        case .screenViewed(let screen):
+            return ["screen": screen.rawValue]
+        case .buttonTapped(let button):
+            return ["button": button.rawValue]
         }
     }
 
@@ -87,11 +127,20 @@ enum AnalyticsEvent: Equatable {
         }
     }
 
+    var isGeneric: Bool {
+        switch self {
+        case .screenViewed, .buttonTapped: return true
+        default: return false
+        }
+    }
+
     /// Every case with every possible parameter value, for the audit tests.
     static var auditCases: [AnalyticsEvent] {
         var cases: [AnalyticsEvent] = [
             .onboardingStarted, .onboardingCompleted, .firstMeasurementShown,
-            .restoreTapped, .calmSessionCompleted
+            .restoreTapped, .calmSessionCompleted,
+            .appOpened, .miniWalkStarted, .miniWalkCompleted, .accountDeleteRequested,
+            .breathingStarted, .moodCheckinSubmitted, .measurementOpened, .deleteDataRequested
         ]
         for flag in [true, false] {
             cases.append(.healthKitPromptCompleted(ok: flag))
@@ -109,12 +158,30 @@ enum AnalyticsEvent: Equatable {
             cases.append(.purchaseCancelled(plan: plan))
             cases.append(.purchasePending(plan: plan))
             cases.append(.purchaseFailed(plan: plan))
+            cases.append(.paywallPlanSelected(plan: plan))
         }
         for state in AnalyticsSubscriptionState.allCases {
             cases.append(.subscriptionStateChanged(state: state))
         }
         for source in AnalyticsShareSource.allCases {
             cases.append(.shareTapped(where: source))
+        }
+        for source in AnalyticsChatSource.allCases {
+            for chat in AnalyticsChat.allCases {
+                cases.append(.chatOpened(source: source, chat: chat))
+            }
+        }
+        for chat in AnalyticsChat.allCases {
+            cases.append(.chatInputSent(chat: chat))
+        }
+        for tab in AnalyticsTab.allCases {
+            cases.append(.tabViewed(name: tab))
+        }
+        for screen in AnalyticsScreen.allCases {
+            cases.append(.screenViewed(screen))
+        }
+        for button in AnalyticsButton.allCases {
+            cases.append(.buttonTapped(button))
         }
         return cases
     }
@@ -151,11 +218,21 @@ enum AnalyticsPaywallReason: String, CaseIterable {
 enum AnalyticsPlan: String, CaseIterable {
     case monthly
     case annual
+    /// Reserved: no screen sells credit packs in 1.2.0.
+    case creditsSmall = "credits_small"
+    case creditsLarge = "credits_large"
 
     init(_ period: SubscriptionPeriod) {
         switch period {
         case .monthly: self = .monthly
         case .annual: self = .annual
+        }
+    }
+
+    init(_ pack: CreditPackID) {
+        switch pack {
+        case .small: self = .creditsSmall
+        case .large: self = .creditsLarge
         }
     }
 }
@@ -168,4 +245,83 @@ enum AnalyticsSubscriptionState: String, CaseIterable {
 enum AnalyticsShareSource: String, CaseIterable {
     case breathing
     case historyDetail = "history_detail"
+}
+
+/// Which of the app's two chats a signal is about. Without it the paid chat
+/// funnel would count Ripple and Health Coach as one.
+enum AnalyticsChat: String, CaseIterable {
+    case ripple
+    case coach
+}
+
+enum AnalyticsChatSource: String, CaseIterable {
+    case action
+    case measurementDetail = "measurement_detail"
+    case settings
+}
+
+enum AnalyticsTab: String, CaseIterable {
+    case home
+    case action
+    case trends
+    case settings
+
+    init(_ tab: TabItem) {
+        switch tab {
+        case .home: self = .home
+        case .action: self = .action
+        case .trend: self = .trends
+        case .settings: self = .settings
+        }
+    }
+}
+
+/// `bio_detail` and `data_options` are not the research report's names: the
+/// report's names fail `HealthDataLeakGuardTests`.
+enum AnalyticsScreen: String, CaseIterable {
+    case onboardingWelcome = "onboarding_welcome"
+    case onboardingHealth = "onboarding_health"
+    case onboardingSuccess = "onboarding_success"
+    case home
+    case measurementResult = "measurement_result"
+    case action
+    case trends
+    case history
+    case measurementDetail = "measurement_detail"
+    case breathingIntro = "breathing_intro"
+    case breathingSession = "breathing_session"
+    case breathingSummary = "breathing_summary"
+    case miniWalk = "mini_walk"
+    case chat
+    case characters
+    case characterDetail = "character_detail"
+    case bioDetail = "bio_detail"
+    case science
+    case settings
+    case appearance
+    case watchFace = "watch_face"
+    case dataExport = "data_export"
+    case dataOptions = "data_options"
+    case dataDelete = "data_delete"
+    case about
+    case premium
+}
+
+enum AnalyticsButton: String, CaseIterable {
+    case scienceInfo = "science_info"
+    case habitMore = "habit_more"
+    case habitLess = "habit_less"
+    case trendsWeek = "trends_week"
+    case trendsMonth = "trends_month"
+    case trends3M = "trends_3m"
+    case loadEarlier = "load_earlier"
+    case breathingEndEarly = "breathing_end_early"
+    case breathingPause = "breathing_pause"
+    case breathingSkipCycle = "breathing_skip_cycle"
+    case walkPause = "walk_pause"
+    case walkResume = "walk_resume"
+    case walkEnd = "walk_end"
+    case chatClear = "chat_clear"
+    case chatClose = "chat_close"
+    case exportData = "export_data"
 }
