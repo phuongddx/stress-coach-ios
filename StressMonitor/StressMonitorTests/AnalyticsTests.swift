@@ -165,6 +165,39 @@ struct AnalyticsEventTests {
         ])
     }
 
+    @Test("audit list carries every value of each new kind, as many as the spec lists")
+    func auditCasesPerNewKind() {
+        var screens: [AnalyticsScreen] = []
+        var buttons: [AnalyticsButton] = []
+        var tabs: [AnalyticsTab] = []
+        var chatOpens: [String] = []
+        var chatInputs: [AnalyticsChat] = []
+        for event in AnalyticsEvent.auditCases {
+            switch event {
+            case .screenViewed(let screen): screens.append(screen)
+            case .buttonTapped(let button): buttons.append(button)
+            case .tabViewed(let name): tabs.append(name)
+            case .chatOpened(let source, let chat): chatOpens.append("\(source.rawValue)/\(chat.rawValue)")
+            case .chatInputSent(let chat): chatInputs.append(chat)
+            default: break
+            }
+        }
+        #expect(screens.count == 26)
+        #expect(buttons.count == 16)
+        #expect(tabs.count == 4)
+        #expect(chatOpens.count == 6)
+        #expect(chatInputs.count == 2)
+        #expect(Set(screens) == Set(AnalyticsScreen.allCases))
+        #expect(Set(buttons) == Set(AnalyticsButton.allCases))
+        #expect(Set(tabs) == Set(AnalyticsTab.allCases))
+        #expect(chatOpens.sorted() == [
+            "action/coach", "action/ripple",
+            "measurement_detail/coach", "measurement_detail/ripple",
+            "settings/coach", "settings/ripple"
+        ])
+        #expect(Set(chatInputs) == Set(AnalyticsChat.allCases))
+    }
+
     @Test("paywall reasons collapse chart and feature names")
     func paywallReasonMapping() {
         #expect(AnalyticsPaywallReason(.feature(named: "anything")) == .feature)
