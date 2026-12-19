@@ -62,10 +62,11 @@ struct CreditsViewModelTests {
 
     private func makeViewModel(
         balance: CreditBalance? = nil,
-        storeKit: CreditsFakeStoreKitService = CreditsFakeStoreKitService()
+        storeKit: CreditsFakeStoreKitService = CreditsFakeStoreKitService(),
+        analytics: Analytics? = nil
     ) -> (CreditsViewModel, MockCreditService, CreditsFakeStoreKitService) {
         let creditService = MockCreditService(balance: balance)
-        let viewModel = CreditsViewModel(creditService: creditService, storeKit: storeKit)
+        let viewModel = CreditsViewModel(creditService: creditService, storeKit: storeKit, analytics: analytics)
         return (viewModel, creditService, storeKit)
     }
 
@@ -183,6 +184,65 @@ struct CreditsViewModelTests {
         #expect(viewModel.errorMessage != nil)
         #expect(!viewModel.isLoading)
         #expect(!viewModel.showSuccess)
+    }
+
+    // MARK: - Purchase signals (docs/analytics/event-tracking-v2.md, section 6.2)
+
+    @Test("a pack purchase sends started then completed with the pack's plan")
+    func purchaseSignalsCompleted() async {
+        let (analytics, client, _) = makeRecordingAnalytics()
+        let (viewModel, creditService, storeKit) = makeViewModel(balance: makeBalance(), analytics: analytics)
+        await viewModel.loadPacks()
+        viewModel.selectedPack = .small
+
+        storeKit.packPurchaseStub = { [weak creditService] in
+            creditService?.apply(
+                CreditBalance(total: 60, used: 7, remaining: 53, planType: .free, freeResetAt: nil)
+            )
+        }
+
+        await viewModel.purchaseSelectedPack()
+
+        #expect(client.names == ["purchase_started", "purchase_completed"])
+        #expect(client.sent.last?.parameters == ["plan": "credits_small", "trial": "false"])
+    }
+
+    @Test("cancel, pending and failure each send their own signal with the pack's plan")
+    func purchaseSignalsOutcomes() async {
+        let cases: [(Error, String)] = [
+            (StoreKitError.purchaseCancelled, "purchase_cancelled"),
+            (StoreKitError.purchasePending, "purchase_pending"),
+            (StoreKitError.purchaseFailed, "purchase_failed")
+        ]
+        for (error, name) in cases {
+            let (analytics, client, _) = makeRecordingAnalytics()
+            let (viewModel, _, storeKit) = makeViewModel(balance: makeBalance(), analytics: analytics)
+            await viewModel.loadPacks()
+            viewModel.selectedPack = .large
+
+            storeKit.packPurchaseStub = {
+                throw error
+            }
+
+            await viewModel.purchaseSelectedPack()
+
+            #expect(client.names == ["purchase_started", name])
+            #expect(client.sent.last?.parameters == ["plan": "credits_large"])
+        }
+    }
+
+    @Test("a purchase that returns without a balance change sends started only")
+    func purchaseSignalWithoutBalanceChange() async {
+        let (analytics, client, _) = makeRecordingAnalytics()
+        let (viewModel, _, storeKit) = makeViewModel(balance: makeBalance(), analytics: analytics)
+        await viewModel.loadPacks()
+        viewModel.selectedPack = .small
+
+        storeKit.packPurchaseStub = {}
+
+        await viewModel.purchaseSelectedPack()
+
+        #expect(client.names == ["purchase_started"])
     }
 
     // MARK: - Balance display rules (shared formatter)

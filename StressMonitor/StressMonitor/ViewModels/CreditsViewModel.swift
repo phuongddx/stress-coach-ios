@@ -75,6 +75,7 @@ enum CreditBalanceFormatter {
 final class CreditsViewModel {
     let creditService: CreditServiceProtocol
     let storeKit: StoreKitServiceProtocol
+    private let analytics: Analytics
 
     var selectedPack: CreditPackID?
     var packs: [CreditPack] = []
@@ -86,9 +87,10 @@ final class CreditsViewModel {
     /// Pack granted by the last successful purchase — feeds the success view.
     private(set) var purchasedPack: CreditPack?
 
-    init(creditService: CreditServiceProtocol, storeKit: StoreKitServiceProtocol) {
+    init(creditService: CreditServiceProtocol, storeKit: StoreKitServiceProtocol, analytics: Analytics? = nil) {
         self.creditService = creditService
         self.storeKit = storeKit
+        self.analytics = analytics ?? .shared
     }
 
     var selectedPackDetails: CreditPack? {
@@ -114,20 +116,28 @@ final class CreditsViewModel {
         }
 
         let balanceBefore = creditService.balance
+        // No screen sells packs in 1.2.0, so these signals cannot fire yet
+        // (docs/analytics/event-tracking-v2.md, section 6.2).
+        let plan = AnalyticsPlan(pack.id)
+        analytics.track(.purchaseStarted(plan: plan))
         do {
             try await storeKit.purchase(pack: pack)
             // Derive success from the post-purchase server balance, not from
             // the purchase call's return alone.
             if creditService.balance != balanceBefore {
+                analytics.track(.purchaseCompleted(plan: plan, trial: false))
                 purchasedPack = pack
                 showSuccess = true
             }
         } catch StoreKitError.purchaseCancelled {
             // User cancelled — silent
+            analytics.track(.purchaseCancelled(plan: plan))
         } catch StoreKitError.purchasePending {
+            analytics.track(.purchasePending(plan: plan))
             errorMessage = StoreKitError.purchasePending.errorDescription
             showError = true
         } catch {
+            analytics.track(.purchaseFailed(plan: plan))
             errorMessage = error.localizedDescription
             showError = true
         }
