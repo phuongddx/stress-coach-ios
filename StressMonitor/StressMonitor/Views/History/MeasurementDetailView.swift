@@ -64,6 +64,9 @@ struct MeasurementDetailView: View {
             viewModel = DetailViewModel(measurement: measurement, modelContext: modelContext)
             await viewModel?.loadData()
         }
+        .onAppear {
+            Analytics.shared.measurementOpened()
+        }
         .sheet(isPresented: $showChatSheet) {
             ChatBottomSheetView(
                 stressResult: measurement.stressResult,
@@ -243,6 +246,7 @@ struct MeasurementDetailView: View {
 
             Button {
                 HapticManager.shared.buttonPress()
+                Analytics.shared.chatOpened(source: .measurementDetail, chat: .ripple)
                 showChatSheet = true
             } label: {
                 Label("Ask Ripple about this reading", systemImage: "bubble.left.fill")

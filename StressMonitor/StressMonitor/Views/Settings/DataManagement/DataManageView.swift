@@ -46,7 +46,10 @@ struct DataManageView: View {
                 message: "Every locally stored stress measurement will be removed.",
                 confirmLabel: "Delete all",
                 requiresSecondaryConfirm: true,
-                onConfirm: { Task { await performDeleteAll() } },
+                onConfirm: {
+                    Analytics.shared.deleteDataRequested()
+                    Task { await performDeleteAll() }
+                },
                 isPresented: $showingDeleteAll
             )
         )
@@ -56,7 +59,10 @@ struct DataManageView: View {
                 message: "This wipes all data, character unlocks, and preferences.",
                 confirmLabel: "Reset everything",
                 requiresSecondaryConfirm: true,
-                onConfirm: { Task { await performFactoryReset() } },
+                onConfirm: {
+                    Analytics.shared.deleteDataRequested()
+                    Task { await performFactoryReset() }
+                },
                 isPresented: $showingFactoryReset
             )
         )

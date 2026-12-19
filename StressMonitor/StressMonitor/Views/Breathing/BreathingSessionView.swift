@@ -75,10 +75,16 @@ struct BreathingSessionView: View {
             viewModel?.configureAnimation(motionReduced: decision)
         }
         .onAppear {
+            // The session outlives this view, so on a rebuilt view (iPhone Duo
+            // fold or unfold) the running session is kept and is not a new start.
+            let continuesSession = continuity.breathingSession?.isActive == true
             let reduced = motionReduced
             viewModel = continuity.attachBreathing(configure: { vm in
                 vm.configureAnimation(motionReduced: reduced)
             })
+            if !continuesSession {
+                Analytics.shared.breathingStarted()
+            }
         }
         .onDisappear {
             continuity.detachBreathing()

@@ -271,6 +271,7 @@ struct IAPPremiumView<Header: View>: View {
                     trialPeriodUnit: plan.period == .annual ? viewModel.trialPeriodUnit : nil,
                     onSelect: {
                         viewModel.selectedPlan = plan.period
+                        Analytics.shared.paywallPlanSelected(plan: AnalyticsPlan(plan.period))
                         HapticManager.shared.buttonPress()
                     }
                 )

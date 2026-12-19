@@ -74,6 +74,7 @@ struct DataDeleteView: View {
                     baseline: viewModel.affectedBaselineCount > 0
                 ),
                 onConfirm: {
+                    Analytics.shared.deleteDataRequested()
                     showingConfirmation = false
                     Task {
                         await performDelete()

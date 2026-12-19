@@ -165,6 +165,7 @@ struct ActionView: View {
     /// otherwise no-op. In two columns the chat is already beside the list.
     private func presentChat() {
         guard isChatAvailable else { return }
+        Analytics.shared.chatOpened(source: .action, chat: .ripple)
         continuity.isChatRequested = true
     }
 
