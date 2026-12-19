@@ -66,6 +66,7 @@ struct MeasurementDetailView: View {
         }
         .onAppear {
             Analytics.shared.measurementOpened()
+            Analytics.shared.screenViewed(.measurementDetail)
         }
         .sheet(isPresented: $showChatSheet) {
             ChatBottomSheetView(

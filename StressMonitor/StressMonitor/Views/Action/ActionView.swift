@@ -74,6 +74,7 @@ struct ActionView: View {
                 }
             }
             .onAppear {
+                Analytics.shared.screenViewed(.action)
                 if habitViewModel == nil {
                     habitViewModel = HabitViewModel(modelContext: modelContext)
                 } else {

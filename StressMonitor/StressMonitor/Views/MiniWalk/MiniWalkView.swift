@@ -72,6 +72,9 @@ struct MiniWalkView: View {
         .animateIfMotionAllowed(.easeInOut(duration: 0.3), value: viewModel.showComplete)
         .navigationBarHidden(true)
         .accessibleDynamicType()
+        .onAppear {
+            Analytics.shared.screenViewed(.miniWalk)
+        }
         .onDisappear { viewModel.cleanup() }
     }
 
@@ -208,6 +211,7 @@ struct MiniWalkView: View {
     @ViewBuilder
     private var runningButtons: some View {
         Button(action: {
+            Analytics.shared.buttonTapped(viewModel.isRunning ? .walkPause : .walkResume)
             if viewModel.isRunning {
                 viewModel.pause()
             } else {
@@ -218,10 +222,17 @@ struct MiniWalkView: View {
         }
         .buttonStyle(.v2(.secondary))
 
-        Button(action: endSession) {
+        Button(action: endRunningSession) {
             Text("End session")
         }
         .buttonStyle(.v2(.destructive))
+    }
+
+    /// "End session" during a walk. The ready state's "Not now" shares
+    /// `endSession` and is not a walk ended, so it sends nothing.
+    private func endRunningSession() {
+        Analytics.shared.buttonTapped(.walkEnd)
+        endSession()
     }
 
     private func endSession() {

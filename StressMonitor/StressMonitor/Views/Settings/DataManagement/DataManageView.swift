@@ -35,6 +35,9 @@ struct DataManageView: View {
         .task {
             await refreshSnapshotCount()
         }
+        .onAppear {
+            Analytics.shared.screenViewed(.dataOptions)
+        }
         .alert("Done", isPresented: $showingResult) {
             Button("OK", role: .cancel) {}
         } message: {

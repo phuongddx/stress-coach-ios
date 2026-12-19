@@ -73,6 +73,9 @@ struct BiologicalAgeView: View {
             viewModel = loadedViewModel
             await loadedViewModel.load()
         }
+        .onAppear {
+            Analytics.shared.screenViewed(.bioDetail)
+        }
     }
 
     // MARK: - Hero

@@ -91,6 +91,7 @@ struct DataDeleteView: View {
             Text(errorMessage)
         }
         .onAppear {
+            Analytics.shared.screenViewed(.dataDelete)
             Task {
                 await viewModel.loadAffectedCounts(modelContext: modelContext)
             }

@@ -62,6 +62,7 @@ struct CharacterCollectionView: View {
             )
         }
         .onAppear {
+            Analytics.shared.screenViewed(.characters)
             viewModel.configure(modelContext: modelContext)
         }
     }

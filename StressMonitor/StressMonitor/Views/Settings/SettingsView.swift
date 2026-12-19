@@ -79,6 +79,7 @@ struct SettingsView: View {
             Text("Your account and its data have been deleted.")
         }
         .onAppear {
+            Analytics.shared.screenViewed(.settings)
             viewModel = SettingsViewModel(modelContext: modelContext)
             if habitViewModel == nil {
                 habitViewModel = HabitViewModel(modelContext: modelContext)
