@@ -37,6 +37,7 @@ Out of scope:
 ## 3. Rules for every signal in this spec
 
 1. Names stay snake_case. New signals are cases of the closed enum `AnalyticsEvent` in `Services/Analytics/AnalyticsEvent.swift`. Every new case, with every parameter value, also goes into `AnalyticsEvent.auditCases`.
+2. Call sites send with the app's one entry point, `Analytics.shared.track(.case)` or `analytics.track(.case)`, as the 16 existing signals do. No second sending API. The research inventory script finds call sites by that call.
 2. Parameters are fixed enum, boolean or count values only. Never a Health value, a stress score, a mood level, a chat text, a measurement id or anything else from the user or from HealthKit.
 3. `HealthDataLeakGuardTests` (`StressMonitor/StressMonitorTests/HealthDataLeakGuardTests.swift`) is the law for names and values. It rejects these fragments in any name, key or value (lowercased, `_` and `-` removed): `hrv`, `sdnn`, `rmssd`, `heartrate`, `bpm`, `pulse`, `restinghr`, `sleep`, `steps`, `stepcount`, `stress`, `score`, `level`, `category`, `bioage`, `biologicalage`, `age`, `respiratory`, `vo2`, `workout`, `energy`, `calorie`, `mindful`, `baseline`, `value`, `bucket`, `range`.
 4. `screen_viewed` fires each time a listed screen appears, also when a dedicated signal fires at the same moment.
@@ -81,7 +82,7 @@ Details:
 | `mini_walk_completed` | The walk timer reaches zero | none | `Views/MiniWalk/MiniWalkViewModel.swift:154-157` (`complete()`) |
 | `account_delete_requested` | "Delete Account" is confirmed in the alert | none | `Views/Settings/SettingsView.swift:63-71` |
 | `tab_viewed` | A tab becomes the selected tab: at start, and on each tab switch | `name`: `home`, `action`, `trends`, `settings` | `Views/MainTabView.swift:100-103` (`.onChange(of: router.selectedTab)`) and the `.onAppear` at `:104` for the tab that is selected at start |
-| `breathing_started` | The breathing session screen opens | none | `Views/Breathing/BreathingSessionView.swift:18` (`.onAppear`) |
+| `breathing_started` | A breathing session starts. The first time the session screen appears for that session. On a wide layout the screen is rebuilt on a fold or unfold and the running session is kept. That is not a new start. | none | `Views/Breathing/BreathingSessionView.swift:18` (`.onAppear`, when no session is running) |
 | `mood_checkin_submitted` | A mood chip is chosen | none. Never the level | `ViewModels/StressViewModel.swift:364-366` (`setMood(_:)`) |
 | `measurement_opened` | A past measurement is opened from History | none | `Views/History/MeasurementDetailView.swift:11` (`.onAppear`) |
 | `paywall_plan_selected` | A plan card is tapped | `plan`: `monthly`, `annual`, `credits_small`, `credits_large` | `Views/Premium/IAPPremiumView.swift:272-275` (`PlanCard` `onSelect`) |
@@ -147,6 +148,8 @@ Parameter `screen`, one of these 26 fixed values. Fires when the screen appears.
 Notes:
 
 - Use `.onAppear` in each view.
+- Home at launch: SwiftUI shows Home for a moment before `MainTabView` restores the saved tab. That first appearance sends nothing. `AppRouter` holds a flag that `MainTabView` sets right after the restore. `DashboardView` sends only when the flag is set, and `MainTabView` sends `screen_viewed(home)` itself when the restored tab is Home. No delays or timing tricks.
+- `chat` sends when the Ripple chat is shown as a sheet, and when the Health Coach page appears. The Ripple pane that is always on screen on a wide layout sends nothing: it is part of the Action screen.
 - The Characters feature is hidden in 1.2.0 (`CharactersAvailability`). `characters` and `character_detail` cannot fire until it is shown.
 - The paywall is a `fullScreenCover` on `MainTabView` (`Views/MainTabView.swift:148-150`). Its `.onAppear` fires each time it is presented.
 
