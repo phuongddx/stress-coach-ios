@@ -122,14 +122,14 @@ struct HabitLogRow: View {
     private func increment() {
         guard isManual, let onTap else { return }
         HapticManager.shared.buttonPress()
-        Analytics.shared.buttonTapped(.habitMore)
+        Analytics.shared.track(.buttonTapped(.habitMore))
         onTap()
     }
 
     private func decrementIfAllowed() {
         guard isManual, canDecrement, let decrementAction else { return }
         HapticManager.shared.buttonPress()
-        Analytics.shared.buttonTapped(.habitLess)
+        Analytics.shared.track(.buttonTapped(.habitLess))
         decrementAction()
     }
 

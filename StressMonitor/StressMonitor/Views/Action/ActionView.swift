@@ -74,7 +74,7 @@ struct ActionView: View {
                 }
             }
             .onAppear {
-                Analytics.shared.screenViewed(.action)
+                Analytics.shared.track(.screenViewed(.action))
                 if habitViewModel == nil {
                     habitViewModel = HabitViewModel(modelContext: modelContext)
                 } else {
@@ -166,7 +166,7 @@ struct ActionView: View {
     /// otherwise no-op. In two columns the chat is already beside the list.
     private func presentChat() {
         guard isChatAvailable else { return }
-        Analytics.shared.chatOpened(source: .action, chat: .ripple)
+        Analytics.shared.track(.chatOpened(source: .action, chat: .ripple))
         continuity.isChatRequested = true
     }
 

@@ -58,7 +58,7 @@ struct TrendsView: View {
                 }
             }
             .onAppear {
-                Analytics.shared.screenViewed(.trends)
+                Analytics.shared.track(.screenViewed(.trends))
             }
     }
 
@@ -158,7 +158,7 @@ struct TrendsView: View {
             systemImage: isLocked ? "lock.fill" : nil,
             isSelected: isActive
         ) {
-            Analytics.shared.buttonTapped(analyticsButton(for: chip))
+            Analytics.shared.track(.buttonTapped(analyticsButton(for: chip)))
             if viewModel.selectRange(chip.toTrendsTimeRange, locked: isRangeLocked) {
                 paywall?.present(reason: .trendsLongRange)
             } else {

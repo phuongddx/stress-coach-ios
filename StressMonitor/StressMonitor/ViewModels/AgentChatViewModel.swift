@@ -49,7 +49,7 @@ final class AgentChatViewModel: ObservableObject {
     ) async throws -> UUID?
 
     func send(_ text: String, stream: AgentChatStream? = nil) async {
-        analytics.chatInputSent(chat: .coach)
+        analytics.track(.chatInputSent(chat: .coach))
         await run(text: text, stream: stream ?? { sessionID, message, onEvent in
             try await self.client.streamAgentChat(
                 sessionID: sessionID, message: message, onEvent: onEvent)

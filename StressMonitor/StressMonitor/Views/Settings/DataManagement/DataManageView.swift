@@ -36,7 +36,7 @@ struct DataManageView: View {
             await refreshSnapshotCount()
         }
         .onAppear {
-            Analytics.shared.screenViewed(.dataOptions)
+            Analytics.shared.track(.screenViewed(.dataOptions))
         }
         .alert("Done", isPresented: $showingResult) {
             Button("OK", role: .cancel) {}
@@ -50,7 +50,7 @@ struct DataManageView: View {
                 confirmLabel: "Delete all",
                 requiresSecondaryConfirm: true,
                 onConfirm: {
-                    Analytics.shared.deleteDataRequested()
+                    Analytics.shared.track(.deleteDataRequested)
                     Task { await performDeleteAll() }
                 },
                 isPresented: $showingDeleteAll
@@ -63,7 +63,7 @@ struct DataManageView: View {
                 confirmLabel: "Reset everything",
                 requiresSecondaryConfirm: true,
                 onConfirm: {
-                    Analytics.shared.deleteDataRequested()
+                    Analytics.shared.track(.deleteDataRequested)
                     Task { await performFactoryReset() }
                 },
                 isPresented: $showingFactoryReset

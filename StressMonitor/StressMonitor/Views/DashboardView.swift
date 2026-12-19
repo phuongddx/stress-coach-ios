@@ -58,7 +58,7 @@ struct DashboardView: View {
             }
         }
         .onAppear {
-            Analytics.shared.screenViewed(.home)
+            Analytics.shared.track(.screenViewed(.home))
         }
         .onDisappear {
             viewModel.stopAutoRefresh()
@@ -255,7 +255,7 @@ struct DashboardView: View {
         // opens the reading, this opens the research behind the score.
         .overlay(alignment: .topTrailing) {
             ScienceInfoButton(topic: .stressScore) { topic in
-                Analytics.shared.buttonTapped(.scienceInfo)
+                Analytics.shared.track(.buttonTapped(.scienceInfo))
                 router.homePath.append(Route.scienceSources(topic: topic))
             }
             .padding(.trailing, 8)

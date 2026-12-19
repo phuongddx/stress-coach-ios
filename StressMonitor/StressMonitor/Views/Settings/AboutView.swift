@@ -31,7 +31,7 @@ struct AboutView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibleDynamicType()
         .onAppear {
-            Analytics.shared.screenViewed(.about)
+            Analytics.shared.track(.screenViewed(.about))
         }
         .sheet(item: $docsURL) { url in
             SafariView(url: url).ignoresSafeArea()

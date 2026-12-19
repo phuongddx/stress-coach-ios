@@ -363,7 +363,7 @@ final class StressViewModel {
     /// entry keeps the dashboard's "current mood" chip accurate.
     func setMood(_ level: MoodLevel) {
         mood = MoodEntry(level: level)
-        analytics.moodCheckinSubmitted()
+        analytics.track(.moodCheckinSubmitted)
     }
 
     // MARK: - Dashboard Data Loading

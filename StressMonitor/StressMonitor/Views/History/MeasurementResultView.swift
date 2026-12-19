@@ -58,7 +58,7 @@ struct MeasurementResultView: View {
             await loadedViewModel.load()
         }
         .onAppear {
-            Analytics.shared.screenViewed(.measurementResult)
+            Analytics.shared.track(.screenViewed(.measurementResult))
         }
     }
 

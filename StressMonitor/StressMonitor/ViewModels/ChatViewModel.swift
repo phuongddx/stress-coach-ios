@@ -119,7 +119,7 @@ final class ChatViewModel {
         let userMessage = ChatMessage(role: .user, content: text)
         messages.append(userMessage)
         errorMessage = nil
-        analytics.chatInputSent(chat: .ripple)
+        analytics.track(.chatInputSent(chat: .ripple))
 
         // Proactive context trim
         trimOldMessagesIfNeeded()

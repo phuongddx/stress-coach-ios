@@ -95,7 +95,7 @@ struct OnboardingHealthSyncView: View {
             }
         }
         .onAppear {
-            Analytics.shared.screenViewed(.onboardingHealth)
+            Analytics.shared.track(.screenViewed(.onboardingHealth))
         }
     }
 

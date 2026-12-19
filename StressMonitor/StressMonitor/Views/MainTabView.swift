@@ -203,7 +203,7 @@ struct MainTabView: View {
     private func trackSelectedTab() {
         guard trackedTab != router.selectedTab else { return }
         trackedTab = router.selectedTab
-        Analytics.shared.tabViewed(AnalyticsTab(router.selectedTab))
+        Analytics.shared.track(.tabViewed(name: AnalyticsTab(router.selectedTab)))
     }
 
     /// One-shot restore of per-tab navigation paths + selected tab from

@@ -80,7 +80,7 @@ struct OnboardingSuccessView: View {
         .padding(.horizontal, V2Metrics.margin)
         .background(Color.V2.bg.ignoresSafeArea())
         .onAppear {
-            Analytics.shared.screenViewed(.onboardingSuccess)
+            Analytics.shared.track(.screenViewed(.onboardingSuccess))
         }
     }
 

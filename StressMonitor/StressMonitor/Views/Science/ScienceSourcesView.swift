@@ -36,7 +36,7 @@ struct ScienceSourcesView: View {
             .navigationTitle("Science & Sources")
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
-                Analytics.shared.screenViewed(.science)
+                Analytics.shared.track(.screenViewed(.science))
                 guard let focusedTopic else { return }
                 // Landing directly on the relevant section is the point of the
                 // deep link; anchoring to .top keeps its header visible.

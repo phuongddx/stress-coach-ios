@@ -116,7 +116,7 @@ final class MiniWalkViewModel {
         caloriesBurned = 0
         heartRateBPM = 0
         hasBPM = false
-        analytics.miniWalkStarted()
+        analytics.track(.miniWalkStarted)
 
         startTimer()
         startPedometer()
@@ -156,7 +156,7 @@ final class MiniWalkViewModel {
     /// Called when the walk completes — shows the completion screen.
     func complete() {
         showComplete = true
-        analytics.miniWalkCompleted()
+        analytics.track(.miniWalkCompleted)
         HapticManager.shared.success()
     }
 

@@ -34,7 +34,7 @@ struct PaywallView: View {
         }
         .task { try? await creditService.refreshBalance() }
         .onAppear {
-            Analytics.shared.screenViewed(.premium)
+            Analytics.shared.track(.screenViewed(.premium))
         }
     }
 

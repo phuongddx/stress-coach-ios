@@ -74,7 +74,7 @@ struct DataDeleteView: View {
                     baseline: viewModel.affectedBaselineCount > 0
                 ),
                 onConfirm: {
-                    Analytics.shared.deleteDataRequested()
+                    Analytics.shared.track(.deleteDataRequested)
                     showingConfirmation = false
                     Task {
                         await performDelete()
@@ -91,7 +91,7 @@ struct DataDeleteView: View {
             Text(errorMessage)
         }
         .onAppear {
-            Analytics.shared.screenViewed(.dataDelete)
+            Analytics.shared.track(.screenViewed(.dataDelete))
             Task {
                 await viewModel.loadAffectedCounts(modelContext: modelContext)
             }

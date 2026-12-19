@@ -75,7 +75,7 @@ struct BreathingSessionView: View {
             viewModel?.configureAnimation(motionReduced: decision)
         }
         .onAppear {
-            Analytics.shared.screenViewed(.breathingSession)
+            Analytics.shared.track(.screenViewed(.breathingSession))
             // The session outlives this view, so on a rebuilt view (iPhone Duo
             // fold or unfold) the running session is kept and is not a new start.
             let continuesSession = continuity.breathingSession?.isActive == true
@@ -84,7 +84,7 @@ struct BreathingSessionView: View {
                 vm.configureAnimation(motionReduced: reduced)
             })
             if !continuesSession {
-                Analytics.shared.breathingStarted()
+                Analytics.shared.track(.breathingStarted)
             }
         }
         .onDisappear {
@@ -112,7 +112,7 @@ struct BreathingSessionView: View {
 
     private func endEarly() {
         HapticManager.shared.buttonPress()
-        Analytics.shared.buttonTapped(.breathingEndEarly)
+        Analytics.shared.track(.buttonTapped(.breathingEndEarly))
         continuity.endBreathing()
     }
 
@@ -329,7 +329,7 @@ struct BreathingSessionView: View {
 
         Button(action: {
             HapticManager.shared.buttonPress()
-            Analytics.shared.buttonTapped(.breathingPause)
+            Analytics.shared.track(.buttonTapped(.breathingPause))
             vm.togglePause()
         }) {
             Label(vm.isPaused ? "Resume" : "Pause", systemImage: vm.isPaused ? "play.fill" : "pause.fill")
@@ -338,7 +338,7 @@ struct BreathingSessionView: View {
 
         Button(action: {
             HapticManager.shared.buttonPress()
-            Analytics.shared.buttonTapped(.breathingSkipCycle)
+            Analytics.shared.track(.buttonTapped(.breathingSkipCycle))
             continuity.skipBreathingCycle()
         }) {
             Text("Skip cycle")

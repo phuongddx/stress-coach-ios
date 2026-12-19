@@ -26,7 +26,7 @@ struct AppearanceSettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibleDynamicType()
         .onAppear {
-            Analytics.shared.screenViewed(.appearance)
+            Analytics.shared.track(.screenViewed(.appearance))
         }
     }
 

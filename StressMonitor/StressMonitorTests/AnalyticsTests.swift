@@ -113,23 +113,23 @@ struct AnalyticsEventTests {
         }
     }
 
-    @Test("each typed sender sends its own signal")
-    func typedSenders() {
+    @Test("track sends every event tracking v2 signal with its wire name and parameters")
+    func trackSendsEventTrackingV2Signals() {
         let (analytics, client, _) = makeRecordingAnalytics()
-        analytics.appOpened()
-        analytics.chatOpened(source: .settings, chat: .coach)
-        analytics.chatInputSent(chat: .ripple)
-        analytics.miniWalkStarted()
-        analytics.miniWalkCompleted()
-        analytics.accountDeleteRequested()
-        analytics.tabViewed(.trends)
-        analytics.breathingStarted()
-        analytics.moodCheckinSubmitted()
-        analytics.measurementOpened()
-        analytics.paywallPlanSelected(plan: .creditsSmall)
-        analytics.deleteDataRequested()
-        analytics.screenViewed(.premium)
-        analytics.buttonTapped(.walkEnd)
+        analytics.track(.appOpened)
+        analytics.track(.chatOpened(source: .settings, chat: .coach))
+        analytics.track(.chatInputSent(chat: .ripple))
+        analytics.track(.miniWalkStarted)
+        analytics.track(.miniWalkCompleted)
+        analytics.track(.accountDeleteRequested)
+        analytics.track(.tabViewed(name: .trends))
+        analytics.track(.breathingStarted)
+        analytics.track(.moodCheckinSubmitted)
+        analytics.track(.measurementOpened)
+        analytics.track(.paywallPlanSelected(plan: .creditsSmall))
+        analytics.track(.deleteDataRequested)
+        analytics.track(.screenViewed(.premium))
+        analytics.track(.buttonTapped(.walkEnd))
         #expect(client.names == [
             "app_opened", "chat_opened", "chat_input_sent", "mini_walk_started", "mini_walk_completed",
             "account_delete_requested", "tab_viewed", "breathing_started", "mood_checkin_submitted",
@@ -235,8 +235,8 @@ struct AnalyticsDeliveryTests {
     @Test("with the generic flag on, screen_viewed and button_tapped are sent")
     func genericFlagOnSendsGenericEvents() {
         let (analytics, client, _) = makeRecordingAnalytics(genericEventsEnabled: true)
-        analytics.screenViewed(.home)
-        analytics.buttonTapped(.walkEnd)
+        analytics.track(.screenViewed(.home))
+        analytics.track(.buttonTapped(.walkEnd))
         #expect(client.names == ["screen_viewed", "button_tapped"])
     }
 }

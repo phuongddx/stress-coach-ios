@@ -44,7 +44,7 @@ struct BreathingExerciseView: View {
         }
         .task { await fetchCurrentHRV() }
         .onAppear {
-            Analytics.shared.screenViewed(.breathingIntro)
+            Analytics.shared.track(.screenViewed(.breathingIntro))
         }
     }
 

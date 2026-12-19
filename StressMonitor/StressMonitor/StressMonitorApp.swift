@@ -299,7 +299,7 @@ struct StressMonitorApp: App {
 
     private func trackAppOpen(for phase: ScenePhase) {
         if appOpenRule.register(Self.appOpenPhase(phase)) {
-            Analytics.shared.appOpened()
+            Analytics.shared.track(.appOpened)
         }
     }
 

@@ -70,7 +70,7 @@ struct CharacterDetailView: View {
                 }
             }
             .onAppear {
-                Analytics.shared.screenViewed(.characterDetail)
+                Analytics.shared.track(.screenViewed(.characterDetail))
             }
         }
     }
