@@ -239,6 +239,15 @@ struct AnalyticsDeliveryTests {
         analytics.track(.buttonTapped(.walkEnd))
         #expect(client.names == ["screen_viewed", "button_tapped"])
     }
+
+    @Test("the shipped default sends the generic signals")
+    func shippedDefaultSendsGenericSignals() throws {
+        #expect(AnalyticsConfiguration.genericEventsEnabled)
+        let client = RecordingAnalyticsClient()
+        let defaults = try #require(UserDefaults(suiteName: "AnalyticsTests_\(UUID().uuidString)"))
+        Analytics(client: client, defaults: defaults).track(.screenViewed(.home))
+        #expect(client.names == ["screen_viewed"])
+    }
 }
 
 @Suite("Analytics configuration")
