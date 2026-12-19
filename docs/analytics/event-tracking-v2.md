@@ -2,7 +2,7 @@
 
 Status: proposed in an open pull request. Not merged, not released.
 Proposed on 2026-12-19.
-Base: `main` at `771c71ebf024b170e55c80a3d0ec456bdda1ceab` (version 1.2.0). Line numbers below are from that commit. Paths are relative to `StressMonitor/StressMonitor/` unless they start with `docs/`.
+Base: `main` at `771c71ebf024b170e55c80a3d0ec454bdda1ceab` (version 1.2.0). Line numbers below are from that commit. Paths are relative to `StressMonitor/StressMonitor/` unless they start with `docs/`.
 
 Source of truth: the Next-labs research report "Event tracking in TelemetryDeck: 3 options for Nudge, Nightreel and Stress Coach" (2026-12-19), sections 2 to 5. Phương chose Option C "Full map" on 2026-12-19.
 
