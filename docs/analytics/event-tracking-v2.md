@@ -1,7 +1,7 @@
 # Event tracking v2: full map (Option C)
 
 Status: proposed in an open pull request. Not merged, not released.
-Written by Toryo (Tetsu) on 2026-12-19. Built by Takumi (Tetsu). Reviewed by Kensa (QA) and Mamori (security).
+Proposed on 2026-12-19.
 Base: `main` at `771c71ebf024b170e55c80a3d0ec456bdda1ceab` (version 1.2.0). Line numbers below are from that commit. Paths are relative to `StressMonitor/StressMonitor/` unless they start with `docs/`.
 
 Source of truth: the Next-labs research report "Event tracking in TelemetryDeck: 3 options for Nudge, Nightreel and Stress Coach" (2026-12-19), sections 2 to 5. Phương chose Option C "Full map" on 2026-12-19.
@@ -94,7 +94,7 @@ Notes:
 - `mini_walk_completed` fires only when the timer finishes. "End session" sends `button_tapped(walk_end)`.
 - Resuming a walk (`start()` on the resume branch) sends `button_tapped(walk_resume)`, not `mini_walk_started`.
 - `credits_small` and `credits_large` are reserved. `PackCard` (`Views/Premium/Components/PackCard.swift`) has no production call site in 1.2.0.
-- `chat_opened` fires at the user action that opens the chat, not when a chat view appears. On a wide layout the Ripple chat pane is always on screen in the Action tab, and that must not count as an open.
+- `chat_opened` fires at the user action that opens the chat, not when a chat view appears. On a wide layout the Ripple chat pane is always on screen in the Action tab, and that must not count as an open. A tap on "Talk to Ripple" there opens nothing, so it sends no signal: the signal is sent only when the sheet is presented (one-column layout).
 
 ### 6.2 Credit pack purchases (existing signals, new plan values)
 
@@ -235,9 +235,9 @@ All new signals have a unit test. Tests use Swift Testing, as the existing ones 
 1. `AnalyticsTests.swift` (`namesAndParameters`): every new case with its wire name and parameters, with every value of `screen` (26), `button` (16), `name`, `source`, `chat` and the two new plans.
 2. `HealthDataLeakGuardTests.swift`: `allowedValues` gets the new keys `screen`, `button`, `name`, `source` and `chat`, each with its exact value set from this spec. `forbiddenFragments` is not changed and `noForbiddenFragments` passes.
 3. New tests for the app-open rule: first `.active` sends; `.active` after less than 5 minutes in the background does not; `.active` after 5 minutes or more sends; `.inactive` alone never sends and does not start the clock; the first `.active` is sent once when reported twice.
-4. With the flag off, `screen_viewed` and `button_tapped` are dropped and every other signal is still sent.
+4. With the flag off, `screen_viewed` and `button_tapped` are dropped and every other signal is still sent. Another test pins the shipped default: `AnalyticsConfiguration.genericEventsEnabled` is `true`.
 5. Call-site tests with the recording client (`AnalyticsTestSupport.swift`): `ChatViewModel.send` and `AgentChatViewModel.send` send `chat_input_sent` and no parameter holds the text; `MiniWalkViewModel` sends started on a fresh start and not on resume, and completed when the timer ends; `StressViewModel.setMood` sends `mood_checkin_submitted` with no parameters; `CreditsViewModel.purchaseSelectedPack` sends each purchase outcome with the pack's plan (extend `CreditsViewModelTests.swift`).
-6. `AnalyticsEvent.auditCases` contains every new case, and a test fails if a case is missing from it.
+6. `AnalyticsEvent.auditCases` contains every new case, and a test fails if a case is missing from it. The test counts the entries of each new kind against its enum: 26 screens, 16 buttons, 4 tabs, 6 `chat_opened` pairs (3 sources times 2 chats) and 2 `chat_input_sent`.
 
 Call sites in views (`.onAppear`, button actions) are checked by review against this spec: every row of section 6 has one call site in the diff.
 
