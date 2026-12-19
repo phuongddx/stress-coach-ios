@@ -25,6 +25,9 @@ struct AppearanceSettingsView: View {
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
         .accessibleDynamicType()
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.appearance))
+        }
     }
 
     // MARK: - Color scheme

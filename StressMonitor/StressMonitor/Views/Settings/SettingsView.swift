@@ -61,6 +61,7 @@ struct SettingsView: View {
         .alert("Delete your account?", isPresented: $showDeleteAccountConfirm) {
             Button("Cancel", role: .cancel) {}
             Button("Delete Account", role: .destructive) {
+                Analytics.shared.track(.accountDeleteRequested)
                 Task {
                     if await accountViewModel.deleteAccount() {
                         showAccountDeletedAlert = true
@@ -78,6 +79,7 @@ struct SettingsView: View {
             Text("Your account and its data have been deleted.")
         }
         .onAppear {
+            Analytics.shared.track(.screenViewed(.settings))
             viewModel = SettingsViewModel(modelContext: modelContext)
             if habitViewModel == nil {
                 habitViewModel = HabitViewModel(modelContext: modelContext)
@@ -306,6 +308,7 @@ struct SettingsView: View {
                 ),
                 action: {
                     guard ChatAvailability.current.isAvailable else { return }
+                    Analytics.shared.track(.chatOpened(source: .settings, chat: .ripple))
                     showChatSheet = true
                 }
             )
@@ -318,7 +321,10 @@ struct SettingsView: View {
                     glyph: Color.V2.onAccent,
                     title: "Health Coach",
                     value: "New",
-                    destination: .agentChat
+                    action: {
+                        Analytics.shared.track(.chatOpened(source: .settings, chat: .coach))
+                        router.settingsPath.append(Route.agentChat)
+                    }
                 )
             }
             ActionRowDivider()

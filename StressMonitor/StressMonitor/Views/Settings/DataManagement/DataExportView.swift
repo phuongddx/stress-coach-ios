@@ -59,6 +59,7 @@ struct DataExportView: View {
             Text(errorMessage)
         }
         .onAppear {
+            Analytics.shared.track(.screenViewed(.dataExport))
             Task {
                 await viewModel.loadPreviewData(modelContext: modelContext)
             }
@@ -221,6 +222,7 @@ struct DataExportView: View {
 
     private var exportButtonSection: some View {
         Button(action: {
+            Analytics.shared.track(.buttonTapped(.exportData))
             Task {
                 await performExport()
             }

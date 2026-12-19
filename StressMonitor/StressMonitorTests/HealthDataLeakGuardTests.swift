@@ -30,6 +30,23 @@ struct HealthDataLeakGuardTests {
         "state": Set(AnalyticsSubscriptionState.allCases.map(\.rawValue)),
         "where": Set(AnalyticsShareSource.allCases.map(\.rawValue)),
         "reason": Set(AnalyticsPaywallReason.allCases.map(\.rawValue)),
+        // Fixed by hand rather than read from the enums, so a new value has
+        // to be reviewed before it may leave the device.
+        "screen": [
+            "onboarding_welcome", "onboarding_health", "onboarding_success", "home",
+            "measurement_result", "action", "trends", "history", "measurement_detail",
+            "breathing_intro", "breathing_session", "breathing_summary", "mini_walk", "chat",
+            "characters", "character_detail", "bio_detail", "science", "settings", "appearance",
+            "watch_face", "data_export", "data_options", "data_delete", "about", "premium"
+        ],
+        "button": [
+            "science_info", "habit_more", "habit_less", "trends_week", "trends_month", "trends_3m",
+            "load_earlier", "breathing_end_early", "breathing_pause", "breathing_skip_cycle",
+            "walk_pause", "walk_resume", "walk_end", "chat_clear", "chat_close", "export_data"
+        ],
+        "name": ["home", "action", "trends", "settings"],
+        "source": ["action", "measurement_detail", "settings"],
+        "chat": ["ripple", "coach"]
     ]
 
     private static func normalized(_ text: String) -> String {

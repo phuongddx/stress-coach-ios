@@ -47,7 +47,10 @@ struct BreathingSummaryView: View {
         }
         .background(Color.V2.bg.ignoresSafeArea())
         .accessibleDynamicType()
-        .onAppear { HapticManager.shared.success() }
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.breathingSummary))
+            HapticManager.shared.success()
+        }
         .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

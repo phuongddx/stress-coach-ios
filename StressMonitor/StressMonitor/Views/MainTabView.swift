@@ -30,6 +30,7 @@ struct MainTabView: View {
     @SceneStorage("nav.selectedTab") private var selectedTabData: Int?
     @SceneStorage("chat.draft") private var chatDraftData = ""
     @State private var didRestore = false
+    @State private var trackedTab: TabItem?
 
     var body: some View {
         // `@Bindable` projects the environment-owned `PaywallController` so we
@@ -100,6 +101,7 @@ struct MainTabView: View {
         .onChange(of: router.selectedTab) {
             HapticManager.shared.buttonPress()
             selectedTabData = router.selectedTab.rawValue
+            trackSelectedTab()
         }
         .onAppear {
             // Mirror the current prompt state on mount: the foreground sync
@@ -110,6 +112,8 @@ struct MainTabView: View {
                 stressViewModel = makeStressViewModel(repository: StressRepository(modelContext: modelContext))
             }
             restoreNavigationIfNeeded()
+            router.markNavigationRestored()
+            trackSelectedTab()
             presentOnboardingPaywallIfNeeded()
             // The dashboard loads the shared reading when Home appears; a launch
             // restored onto another tab would otherwise leave Action without one.
@@ -192,6 +196,15 @@ struct MainTabView: View {
     /// SF Symbol for a tab, switching to the filled variant when selected.
     private func tabSymbol(for tab: TabItem) -> String {
         router.selectedTab == tab ? tab.sfSymbolActive : tab.sfSymbol
+    }
+
+    /// Sends `tab_viewed` for the selected tab: once at start and on each
+    /// switch. Restoring the saved tab during the first appear also changes
+    /// the selection, so the tab is remembered to keep the start at one signal.
+    private func trackSelectedTab() {
+        guard trackedTab != router.selectedTab else { return }
+        trackedTab = router.selectedTab
+        Analytics.shared.track(.tabViewed(name: AnalyticsTab(router.selectedTab)))
     }
 
     /// One-shot restore of per-tab navigation paths + selected tab from

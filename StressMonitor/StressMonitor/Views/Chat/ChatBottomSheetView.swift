@@ -83,6 +83,7 @@ struct ChatBottomSheetView: View {
     /// Close: the caller's handler (it ends the conversation), then dismiss
     /// the sheet.
     private func close() {
+        Analytics.shared.track(.buttonTapped(.chatClose))
         onClose?()
         if presentation == .sheet { dismiss() }
     }
@@ -108,6 +109,10 @@ struct ChatBottomSheetView: View {
         // The environment is not reachable in `init`, so this happens on
         // first appear, before any message can be sent.
         .onAppear {
+            // The pane on a wide layout is always on screen and is part of the Action screen.
+            if presentation == .sheet {
+                Analytics.shared.track(.screenViewed(.chat))
+            }
             viewModel.presentPaywall = { paywall.present(reason: $0) }
             viewModel.setCreditsConvergenceSink { [weak creditService] remaining in
                 creditService?.apply(creditsRemaining: remaining)
@@ -160,6 +165,7 @@ struct ChatBottomSheetView: View {
         if !viewModel.messages.isEmpty {
             ToolbarItem(placement: .primaryAction) {
                 Button {
+                    Analytics.shared.track(.buttonTapped(.chatClear))
                     viewModel.clearConversation()
                 } label: {
                     Label("Clear conversation", systemImage: "arrow.counterclockwise")
@@ -279,6 +285,7 @@ struct ChatBottomSheetView: View {
             HStack(spacing: 0) {
                 if !viewModel.messages.isEmpty {
                     headerIconButton(systemImage: "arrow.counterclockwise", label: "Clear conversation") {
+                        Analytics.shared.track(.buttonTapped(.chatClear))
                         viewModel.clearConversation()
                     }
                 }

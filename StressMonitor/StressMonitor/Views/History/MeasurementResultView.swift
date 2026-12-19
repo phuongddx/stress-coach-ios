@@ -57,6 +57,9 @@ struct MeasurementResultView: View {
             viewModel = loadedViewModel
             await loadedViewModel.load()
         }
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.measurementResult))
+        }
     }
 
     // MARK: - Gauge hero

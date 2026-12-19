@@ -57,6 +57,9 @@ struct HistoryTimelineView: View {
             viewModel = loadedViewModel
             await loadedViewModel.loadInitial()
         }
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.history))
+        }
     }
 
     // MARK: - Filters
@@ -184,6 +187,7 @@ struct HistoryTimelineView: View {
     private func loadEarlierButton(_ viewModel: HistoryTimelineViewModel) -> some View {
         Button {
             HapticManager.shared.buttonPress()
+            Analytics.shared.track(.buttonTapped(.loadEarlier))
             Task { await viewModel.loadEarlier() }
         } label: {
             HStack(spacing: 8) {

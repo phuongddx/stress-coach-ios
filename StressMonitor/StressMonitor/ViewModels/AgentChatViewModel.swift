@@ -32,10 +32,12 @@ final class AgentChatViewModel: ObservableObject {
     private var generation = 0
 
     private let client: StressAPIClient
+    private let analytics: Analytics
     /// Nil-coalesced inside the body — a default-argument expression would
     /// evaluate the @MainActor `StressAPIClient()` in a nonisolated context.
-    init(client: StressAPIClient? = nil) {
+    init(client: StressAPIClient? = nil, analytics: Analytics? = nil) {
         self.client = client ?? StressAPIClient()
+        self.analytics = analytics ?? .shared
     }
 
     /// Signature of `StressAPIClient.streamAgentChat`, injectable so tests
@@ -47,6 +49,7 @@ final class AgentChatViewModel: ObservableObject {
     ) async throws -> UUID?
 
     func send(_ text: String, stream: AgentChatStream? = nil) async {
+        analytics.track(.chatInputSent(chat: .coach))
         await run(text: text, stream: stream ?? { sessionID, message, onEvent in
             try await self.client.streamAgentChat(
                 sessionID: sessionID, message: message, onEvent: onEvent)

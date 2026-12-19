@@ -94,6 +94,9 @@ struct OnboardingHealthSyncView: View {
                 Text(error)
             }
         }
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.onboardingHealth))
+        }
     }
 
     // MARK: - Data types

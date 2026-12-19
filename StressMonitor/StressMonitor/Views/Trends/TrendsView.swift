@@ -57,6 +57,9 @@ struct TrendsView: View {
                     Task { await viewModel.loadTrendData() }
                 }
             }
+            .onAppear {
+                Analytics.shared.track(.screenViewed(.trends))
+            }
     }
 
     // MARK: - Layout
@@ -155,6 +158,7 @@ struct TrendsView: View {
             systemImage: isLocked ? "lock.fill" : nil,
             isSelected: isActive
         ) {
+            Analytics.shared.track(.buttonTapped(analyticsButton(for: chip)))
             if viewModel.selectRange(chip.toTrendsTimeRange, locked: isRangeLocked) {
                 paywall?.present(reason: .trendsLongRange)
             } else {
@@ -163,6 +167,14 @@ struct TrendsView: View {
         }
         .frame(minHeight: V2Metrics.minTouchTarget)
         .accessibilityLabel(isLocked ? "\(chip.title), requires Plus" : chip.title)
+    }
+
+    private func analyticsButton(for chip: TrendsChip) -> AnalyticsButton {
+        switch chip {
+        case .week: return .trendsWeek
+        case .month: return .trendsMonth
+        case .threeMonths: return .trends3M
+        }
     }
 
     // MARK: - Loading

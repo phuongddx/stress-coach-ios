@@ -43,6 +43,9 @@ struct BreathingExerciseView: View {
             }
         }
         .task { await fetchCurrentHRV() }
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.breathingIntro))
+        }
     }
 
     // MARK: - Layout

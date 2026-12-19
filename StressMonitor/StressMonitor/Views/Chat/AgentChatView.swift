@@ -35,6 +35,9 @@ struct AgentChatView: View {
             )
         }
         .background(Color.V2.bg.ignoresSafeArea())
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.chat))
+        }
         .navigationTitle("Health Coach")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

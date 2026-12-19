@@ -69,6 +69,9 @@ struct CharacterDetailView: View {
                         .foregroundStyle(Color.V2.accent)
                 }
             }
+            .onAppear {
+                Analytics.shared.track(.screenViewed(.characterDetail))
+            }
         }
     }
 

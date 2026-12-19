@@ -64,6 +64,7 @@ final class ChatViewModel {
 
     private let llmService: LLMServiceProtocol
     private var streamingTask: Task<Void, Never>?
+    private let analytics: Analytics
 
     private(set) var stressResult: StressResult?
     private var baseline: PersonalBaseline?
@@ -95,12 +96,14 @@ final class ChatViewModel {
         stressResult: StressResult?,
         baseline: PersonalBaseline?,
         recentHistory: [StressMeasurement] = [],
-        llmService: LLMServiceProtocol
+        llmService: LLMServiceProtocol,
+        analytics: Analytics? = nil
     ) {
         self.stressResult = stressResult
         self.baseline = baseline
         self.recentHistory = recentHistory
         self.llmService = llmService
+        self.analytics = analytics ?? .shared
         self.isAvailable = llmService.isAvailable()
         // Instant local chips — the server suggestions swap in later.
         self.quickReplies = ChatQuickActions.actions(for: stressResult?.category)
@@ -116,6 +119,7 @@ final class ChatViewModel {
         let userMessage = ChatMessage(role: .user, content: text)
         messages.append(userMessage)
         errorMessage = nil
+        analytics.track(.chatInputSent(chat: .ripple))
 
         // Proactive context trim
         trimOldMessagesIfNeeded()

@@ -48,6 +48,7 @@ struct StressMonitorApp: App {
     /// so every surface converges on the same seeded state.
     @State private var preferencesService = PreferencesService()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var appOpenRule = AppOpenRule()
     // MARK: - Versioned Schema (V1 → V2 adds Habit)
     //
     // SwiftData can silently wipe an existing store on iOS 17.0–17.3 when the
@@ -238,6 +239,11 @@ struct StressMonitorApp: App {
                         CharacterCollectionViewModel.recordBreathingSession(in: sharedModelContainer.mainContext)
                     }
                 }
+                // Runs once with the phase at first appear, because SwiftUI may
+                // not report the first activation as a change, then on each change.
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    trackAppOpen(for: phase)
+                }
                 #if DEBUG
                 .onAppear {
                     let elapsed = (CFAbsoluteTimeGetCurrent() - Self.initTimestamp) * 1000
@@ -286,6 +292,23 @@ struct StressMonitorApp: App {
                 // CONSENT_REQUIRED flips `needsConsent` for the prompt UI).
                 await HealthSyncService.shared.syncYesterdayIfNeeded()
             }
+        }
+    }
+
+    // MARK: - App-open rule
+
+    private func trackAppOpen(for phase: ScenePhase) {
+        if appOpenRule.register(Self.appOpenPhase(phase)) {
+            Analytics.shared.track(.appOpened)
+        }
+    }
+
+    private static func appOpenPhase(_ phase: ScenePhase) -> AppOpenRule.Phase {
+        switch phase {
+        case .active: return .active
+        case .inactive: return .inactive
+        case .background: return .background
+        @unknown default: return .inactive
         }
     }
 

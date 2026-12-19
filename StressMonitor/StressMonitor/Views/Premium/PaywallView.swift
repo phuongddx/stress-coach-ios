@@ -33,6 +33,9 @@ struct PaywallView: View {
             balanceHeader
         }
         .task { try? await creditService.refreshBalance() }
+        .onAppear {
+            Analytics.shared.track(.screenViewed(.premium))
+        }
     }
 
     // MARK: - Balance Header
