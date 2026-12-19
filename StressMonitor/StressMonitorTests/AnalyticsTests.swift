@@ -221,6 +221,24 @@ struct AnalyticsDeliveryTests {
         analytics.track(.shareTapped(where: .breathing))
         #expect(client.names == ["calm_session_completed", "calm_session_completed", "share_tapped"])
     }
+
+    @Test("with the generic flag off, only screen_viewed and button_tapped are dropped")
+    func genericFlagOffDropsOnlyGenericEvents() {
+        let (analytics, client, _) = makeRecordingAnalytics(genericEventsEnabled: false)
+        for event in AnalyticsEvent.auditCases {
+            analytics.track(event)
+        }
+        let expected = Set(AnalyticsEvent.auditCases.map(\.name)).subtracting(["screen_viewed", "button_tapped"])
+        #expect(Set(client.names) == expected)
+    }
+
+    @Test("with the generic flag on, screen_viewed and button_tapped are sent")
+    func genericFlagOnSendsGenericEvents() {
+        let (analytics, client, _) = makeRecordingAnalytics(genericEventsEnabled: true)
+        analytics.screenViewed(.home)
+        analytics.buttonTapped(.walkEnd)
+        #expect(client.names == ["screen_viewed", "button_tapped"])
+    }
 }
 
 @Suite("Analytics configuration")

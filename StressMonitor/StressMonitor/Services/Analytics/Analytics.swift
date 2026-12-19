@@ -48,6 +48,11 @@ final class TelemetryDeckAnalyticsClient: AnalyticsClient {
 enum AnalyticsConfiguration {
     static let appIDInfoKey = "TelemetryDeckAppID"
 
+    /// Switch for the two generic signals, `screen_viewed` and
+    /// `button_tapped`. Turn it off in a release when the TelemetryDeck month
+    /// goes over 40,000 signals (docs/analytics/event-tracking-v2.md, section 9).
+    nonisolated static let genericEventsEnabled = true
+
     /// App ID from the `TELEMETRYDECK_APP_ID` build setting (Analytics.xcconfig
     /// → Info.plist). Empty, missing or an unexpanded `$(...)` means off.
     static func appID(from info: [String: Any]?) -> String? {
@@ -79,16 +84,23 @@ final class Analytics {
 
     private let client: AnalyticsClient
     private let defaults: UserDefaults
+    private let genericEventsEnabled: Bool
     private static let sentKeyPrefix = "analytics.sent."
 
-    init(client: AnalyticsClient, defaults: UserDefaults = .standard) {
+    init(
+        client: AnalyticsClient,
+        defaults: UserDefaults = .standard,
+        genericEventsEnabled: Bool = AnalyticsConfiguration.genericEventsEnabled
+    ) {
         self.client = client
         self.defaults = defaults
+        self.genericEventsEnabled = genericEventsEnabled
     }
 
     /// Sends `event`. Milestones (`isOncePerInstall`) go out at most once per
     /// install; the sent flag is written only when a live client sent it.
     func track(_ event: AnalyticsEvent) {
+        if !genericEventsEnabled, event.isGeneric { return }
         if event.isOncePerInstall {
             let key = Self.sentKeyPrefix + event.name
             guard !defaults.bool(forKey: key) else { return }

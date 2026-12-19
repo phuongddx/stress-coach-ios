@@ -16,8 +16,12 @@ final class RecordingAnalyticsClient: AnalyticsClient {
 }
 
 @MainActor
-func makeRecordingAnalytics(isLive: Bool = true) -> (Analytics, RecordingAnalyticsClient, UserDefaults) {
+func makeRecordingAnalytics(
+    isLive: Bool = true,
+    genericEventsEnabled: Bool = true
+) -> (Analytics, RecordingAnalyticsClient, UserDefaults) {
     let client = RecordingAnalyticsClient(isLive: isLive)
     let defaults = UserDefaults(suiteName: "AnalyticsTests_\(UUID().uuidString)")!
-    return (Analytics(client: client, defaults: defaults), client, defaults)
+    let analytics = Analytics(client: client, defaults: defaults, genericEventsEnabled: genericEventsEnabled)
+    return (analytics, client, defaults)
 }
