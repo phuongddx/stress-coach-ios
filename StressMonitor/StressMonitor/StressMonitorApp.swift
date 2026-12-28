@@ -47,6 +47,9 @@ struct StressMonitorApp: App {
     /// Settings pickers and the stress-context payload read this one instance
     /// so every surface converges on the same seeded state.
     @State private var preferencesService = PreferencesService()
+    /// NEX-116: counts completed breathing sessions for the one App Store
+    /// rating request (`ReviewPromptController`).
+    @State private var reviewPrompt = ReviewPromptController()
     @Environment(\.scenePhase) private var scenePhase
     @State private var appOpenRule = AppOpenRule()
     // MARK: - Versioned Schema (V1 → V2 adds Habit)
@@ -232,9 +235,11 @@ struct StressMonitorApp: App {
                 .environment(plusAccess)
                 .environment(creditService)
                 .environment(preferencesService)
+                .environment(reviewPrompt)
                 .environment(\.storeKitService, storeKitService)
                 .preferredColorScheme(AppearanceManager.shared.colorScheme)
                 .onReceive(NotificationCenter.default.publisher(for: .breathingSessionComplete)) { _ in
+                    reviewPrompt.recordCompletedSession()
                     Task { @MainActor in
                         CharacterCollectionViewModel.recordBreathingSession(in: sharedModelContainer.mainContext)
                     }

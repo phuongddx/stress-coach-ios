@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Post-session summary screen (UI V2).
@@ -10,15 +11,22 @@ import SwiftUI
 ///   samples
 /// - Ripple note
 /// - Done (primary) and Share (ghost)
+/// - The App Store rating request, on the third completed session only
+///   (`ReviewPromptController`)
 ///
 /// Spec reference: ui-v2-design/screens.js `S.summary`.
 struct BreathingSummaryView: View {
     let result: BreathingSessionResult
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    /// Sheet, not a push: this screen hides its back button and owns its own
-    /// dismissal, so it must not append to a navigation path it does not own.
+    /// Pushed by the session screen, not presented: this screen hides its
+    /// back button and owns its own dismissal, so it must not append to a
+    /// navigation path it does not own.
     @State private var showsSources = false
+    /// Used only where no scene injects one (previews).
+    @Environment(ReviewPromptController.self) private var injectedReviewPrompt: ReviewPromptController?
+    @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ScrollView {
@@ -50,6 +58,16 @@ struct BreathingSummaryView: View {
         .onAppear {
             Analytics.shared.track(.screenViewed(.breathingSummary))
             HapticManager.shared.success()
+        }
+        // NEX-116: the one rating request, after this summary has been the
+        // active screen for a second. Leaving the screen, or the app going
+        // to the background or the phone being locked, cancels the wait, and
+        // nothing is asked; the wait starts again when it is active.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            if await injectedReviewPrompt?.summaryDidAppear() == true {
+                requestReview()
+            }
         }
         .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)
